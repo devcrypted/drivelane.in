@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Font Awesome Test</title>
+    <link rel="stylesheet" href="/fontawesome.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .icon-test {
+            font-size: 20px;
+            margin: 8px;
+            color: #007bff;
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h1>Local Font Awesome Test</h1>
+    
+    <div class="test-section">
+        <h3>Navigation Icons (like in your app):</h3>
+        <p><i class="fas fa-home icon-test"></i> Home</p>
+        <p><i class="fas fa-heart icon-test"></i> Heart (solid)</p>
+        <p><i class="far fa-heart icon-test"></i> Heart (regular)</p>
+        <p><i class="fas fa-phone icon-test"></i> Phone</p>
+        <p><i class="fas fa-car icon-test"></i> Car</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>Dropdown Icons:</h3>
+        <p><i class="fas fa-cog icon-test"></i> Settings</p>
+        <p><i class="fas fa-sign-out-alt icon-test"></i> Logout</p>
+        <p><i class="fas fa-chevron-down icon-test"></i> Chevron Down</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>Action Icons:</h3>
+        <p><i class="fas fa-check icon-test"></i> Check</p>
+        <p><i class="fas fa-exclamation-triangle icon-test"></i> Warning</p>
+        <p><i class="fas fa-arrow-left icon-test"></i> Arrow Left</p>
+    </div>
+    
+    <div id="result" class="test-section">
+        <h3>Test Result:</h3>
+        <p id="status">Testing...</p>
+    </div>
+    
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const testIcon = document.querySelector('.fas.fa-home');
+                const beforeStyles = window.getComputedStyle(testIcon, '::before');
+                const content = beforeStyles.content;
+                
+                const statusEl = document.getElementById('status');
+                
+                console.log('Font Awesome test - content:', content);
+                console.log('Font family:', beforeStyles.fontFamily);
+                console.log('Font weight:', beforeStyles.fontWeight);
+                
+                if (content && content !== 'none' && content !== '""' && content !== '"\\f015"') {
+                    statusEl.innerHTML = '<span class="success">✓ Font Awesome is working! Icons should be visible.</span>';
+                    statusEl.innerHTML += '<br><small>Content: ' + content + '</small>';
+                } else if (content === '"\\f015"') {
+                    statusEl.innerHTML = '<span class="success">✓ Font Awesome CSS loaded but fonts may not be loading!</span>';
+                    statusEl.innerHTML += '<br><small>Unicode found but may show as boxes</small>';
+                } else {
+                    statusEl.innerHTML = '<span class="error">✗ Font Awesome failed to load!</span>';
+                    statusEl.innerHTML += '<br><small>Content: ' + content + '</small>';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

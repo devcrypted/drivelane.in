@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Drivelane</title>
+
+    <style>
+      /* Reset and base styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f8fafc;
+      }
+
+      /* Header */
+      .header {
+        background: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .header-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header h1 {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #1f2937;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+        font-weight: 500;
+        text-decoration: none;
+        border: 1px solid #d1d5db;
+        background: white;
+        color: #374151;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.875rem;
+      }
+
+      .btn:hover {
+        background: #f3f4f6;
+      }
+
+      .btn-primary {
+        background: #2563eb;
+        color: white;
+        border-color: #2563eb;
+      }
+
+      .btn-primary:hover {
+        background: #1d4ed8;
+      }
+
+      .btn-danger {
+        background: #dc2626;
+        color: white;
+        border-color: #dc2626;
+      }
+
+      .btn-danger:hover {
+        background: #b91c1c;
+      }
+
+      /* Main content */
+      .main-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+      }
+
+      /* Panel */
+      .panel {
+        background: white;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+      }
+
+      .panel-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .panel h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      .panel-body {
+        padding: 1.5rem;
+      }
+
+      /* Search */
+      .search-section {
+        margin-bottom: 1.5rem;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        font-size: 1rem;
+        outline: none;
+      }
+
+      .search-input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      /* Table */
+      .table-container {
+        overflow-x: auto;
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+
+      .table th {
+        background: #f9fafb;
+        padding: 0.75rem;
+        text-align: left;
+        font-weight: 600;
+        color: #374151;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .table td {
+        padding: 1rem 0.75rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .table tr:hover {
+        background: #f9fafb;
+      }
+
+      .table .actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .table .actions button {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+      }
+
+      /* Form */
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        color: #374151;
+        font-size: 0.875rem;
+      }
+
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        outline: none;
+      }
+
+      .form-input:focus,
+      .form-textarea:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .form-textarea {
+        min-height: 4rem;
+        resize: vertical;
+      }
+
+      .form-help {
+        font-size: 0.75rem;
+        color: #6b7280;
+        margin-top: 0.25rem;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .form-actions .btn {
+        flex: 1;
+      }
+
+      /* Notification */
+      .notification {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1000;
+        background: white;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border: 1px solid #e5e7eb;
+        padding: 1rem;
+        max-width: 24rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .notification.show {
+        transform: translateX(0);
+      }
+
+      .notification-content {
+        display: flex;
+        align-items: center;
+      }
+
+      .notification-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-right: 0.75rem;
+      }
+
+      .notification-message {
+        flex: 1;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .notification-close {
+        background: none;
+        border: none;
+        color: #6b7280;
+        cursor: pointer;
+        padding: 0.25rem;
+        margin-left: 0.5rem;
+      }
+
+      /* Empty state */
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #6b7280;
+      }
+
+      .empty-state-icon {
+        width: 3rem;
+        height: 3rem;
+        margin: 0 auto 1rem;
+        color: #d1d5db;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .main-content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header-content,
+        .main-content {
+          padding: 1rem;
+        }
+
+        .header-actions {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+      }
+
+      /* Utility classes */
+      .hidden {
+        display: none !important;
+      }
+      .text-center {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>Admin Dashboard</h1>
+        <div class="header-actions">
+          <a href="/" class="btn">← Back to Site</a>
+          <a href="/api/auth/logout" class="btn btn-danger">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Cars Management Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Cars Management</h2>
+          <button id="newCar" class="btn btn-primary">+ Add New Car</button>
+        </div>
+        <div class="panel-body">
+          <div class="search-section">
+            <input
+              id="q"
+              type="text"
+              placeholder="Search cars by name..."
+              class="search-input"
+            />
+          </div>
+
+          <div class="table-container">
+            <table id="carsTable" class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Car</th>
+                  <th>Price</th>
+                  <th>Images</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Cars will be populated here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Car Form Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="formTitle">Add New Car</h2>
+        </div>
+        <div class="panel-body">
+          <form id="carForm">
+            <input type="hidden" name="id" />
+
+            <div class="form-group">
+              <label class="form-label">Car Name *</label>
+              <input
+                required
+                name="name"
+                type="text"
+                class="form-input"
+                placeholder="Enter car name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Price (INR) *</label>
+              <input
+                required
+                name="price"
+                type="number"
+                min="0"
+                class="form-input"
+                placeholder="Enter price"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <textarea
+                name="description"
+                class="form-textarea"
+                placeholder="Enter car description"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Features (JSON)</label>
+              <input
+                name="features"
+                type="text"
+                class="form-input"
+                placeholder='["Sunroof","ABS","GPS"]'
+              />
+              <p class="form-help">Enter as JSON array</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Seller Name</label>
+              <input
+                name="seller_name"
+                type="text"
+                class="form-input"
+                placeholder="Enter seller name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Seller Contact</label>
+              <input
+                name="seller_contact"
+                type="text"
+                class="form-input"
+                placeholder="Enter contact info"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Existing Images (JSON)</label>
+              <input
+                name="image_refs"
+                type="text"
+                class="form-input"
+                placeholder='["image1.jpg","image2.jpg"]'
+              />
+              <p class="form-help">Current image references</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Upload New Images</label>
+              <input
+                name="images"
+                type="file"
+                multiple
+                accept="image/*"
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="resetForm" class="btn">Reset</button>
+              <button type="submit" class="btn btn-primary">✓ Save Car</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+      <div class="notification-content">
+        <div id="notificationIcon" class="notification-icon"></div>
+        <div class="notification-message" id="notificationMessage"></div>
+        <button onclick="hideNotification()" class="notification-close">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Admin functionality
+      class AdminManager {
+        constructor() {
+          this.cars = [];
+          this.init();
+        }
+
+        async init() {
+          await this.loadCars();
+          this.attachEventListeners();
+        }
+
+        async loadCars() {
+          try {
+            const response = await fetch("/api/admin/cars");
+            const data = await response.json();
+
+            if (data.error) {
+              this.showNotification(data.error, "error");
+              return;
+            }
+
+            this.cars = data.cars || [];
+            this.renderCarsTable();
+          } catch (error) {
+            console.error("Failed to load cars:", error);
+            this.showNotification("Failed to load cars", "error");
+          }
+        }
+
+        renderCarsTable() {
+          const tbody = document.querySelector("#carsTable tbody");
+          if (!tbody) return;
+
+          tbody.innerHTML = "";
+
+          if (this.cars.length === 0) {
+            tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                <div class="empty-state-icon">📄</div>
+                                <p>No cars found</p>
+                            </td>
+                        </tr>
+                    `;
+            return;
+          }
+
+          this.cars.forEach((car) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                        <td>#${car.id}</td>
+                        <td>
+                            <div style="font-weight: 600;">${car.name}</div>
+                            <div style="font-size: 0.75rem; color: #6b7280;">${car.description ? car.description.substring(0, 50) + "..." : "No description"}</div>
+                        </td>
+                        <td>₹${Number(car.price).toLocaleString("en-IN")}</td>
+                        <td>
+                            <span style="background: #dbeafe; color: #1e40af; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem;">
+                                ${(car.image_refs || []).length} images
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <button data-edit="${car.id}" class="btn btn-primary">Edit</button>
+                            <button data-delete="${car.id}" class="btn btn-danger">Delete</button>
+                        </td>
+                    `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        attachEventListeners() {
+          // Table actions
+          const table = document.querySelector("#carsTable");
+          if (table) {
+            table.addEventListener("click", this.handleTableClick.bind(this));
+          }
+
+          // Form actions
+          const newCarBtn = document.querySelector("#newCar");
+          if (newCarBtn) {
+            newCarBtn.addEventListener("click", () => this.fillForm(null));
+          }
+
+          const resetBtn = document.querySelector("#resetForm");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => this.fillForm(null));
+          }
+
+          const carForm = document.querySelector("#carForm");
+          if (carForm) {
+            carForm.addEventListener(
+              "submit",
+              this.handleFormSubmit.bind(this)
+            );
+          }
+
+          // Search
+          const searchInput = document.querySelector("#q");
+          if (searchInput) {
+            searchInput.addEventListener("input", this.handleSearch.bind(this));
+          }
+        }
+
+        async handleTableClick(e) {
+          const button = e.target.closest("button");
+          if (!button) return;
+
+          const editId = button.getAttribute("data-edit");
+          const deleteId = button.getAttribute("data-delete");
+
+          if (editId) {
+            const car = this.cars.find((c) => String(c.id) === String(editId));
+            if (car) {
+              this.fillForm(car);
+              document
+                .querySelector("#carForm")
+                .scrollIntoView({ behavior: "smooth" });
+            }
+          } else if (deleteId) {
+            if (
+              !confirm(
+                "Are you sure you want to delete this car? This action cannot be undone."
+              )
+            ) {
+              return;
+            }
+
+            try {
+              const response = await fetch(`/api/admin/cars?id=${deleteId}`, {
+                method: "DELETE",
+              });
+              const result = await response.json();
+
+              if (result.success) {
+                await this.loadCars();
+                this.fillForm(null);
+                this.showNotification("Car deleted successfully", "success");
+              } else {
+                this.showNotification(
+                  result.error || "Failed to delete car",
+                  "error"
+                );
+              }
+            } catch (error) {
+              console.error("Delete error:", error);
+              this.showNotification("Failed to delete car", "error");
+            }
+          }
+        }
+
+        async handleFormSubmit(e) {
+          e.preventDefault();
+
+          const form = e.currentTarget;
+          const formData = new FormData(form);
+
+          try {
+            const response = await fetch("/api/admin/cars", {
+              method: "POST",
+              body: formData,
+            });
+            const result = await response.json();
+
+            if (result.error) {
+              this.showNotification(result.error, "error");
+              return;
+            }
+
+            this.fillForm(result.car);
+            await this.loadCars();
+            this.showNotification("Car saved successfully", "success");
+          } catch (error) {
+            console.error("Save error:", error);
+            this.showNotification("Failed to save car", "error");
+          }
+        }
+
+        handleSearch(e) {
+          const query = e.target.value.toLowerCase().trim();
+
+          const rows = document.querySelectorAll("#carsTable tbody tr");
+          rows.forEach((row) => {
+            const nameCell = row.children[1];
+            if (nameCell) {
+              const text = nameCell.textContent.toLowerCase();
+              row.style.display = text.includes(query) ? "" : "none";
+            }
+          });
+        }
+
+        fillForm(car) {
+          const form = document.querySelector("#carForm");
+          const title = document.querySelector("#formTitle");
+
+          if (!form || !title) return;
+
+          form.id.value = car?.id || "";
+          form.name.value = car?.name || "";
+          form.price.value = car?.price || "";
+          form.description.value = car?.description || "";
+          form.features.value = car?.features
+            ? JSON.stringify(car.features)
+            : "";
+          form.seller_name.value = car?.seller_name || "";
+          form.seller_contact.value = car?.seller_contact || "";
+          form.image_refs.value = car?.image_refs
+            ? JSON.stringify(car.image_refs)
+            : "";
+          form.images.value = "";
+
+          title.textContent = car?.id ? `Edit Car #${car.id}` : "Add New Car";
+        }
+
+        showNotification(message, type = "success") {
+          const notification = document.querySelector("#notification");
+          const messageEl = document.querySelector("#notificationMessage");
+          const iconEl = document.querySelector("#notificationIcon");
+
+          if (!notification || !messageEl || !iconEl) return;
+
+          messageEl.textContent = message;
+
+          if (type === "success") {
+            iconEl.innerHTML = "✓";
+            iconEl.style.color = "#059669";
+          } else if (type === "error") {
+            iconEl.innerHTML = "✕";
+            iconEl.style.color = "#dc2626";
+          }
+
+          notification.classList.add("show");
+
+          if (this.notificationTimeout) {
+            clearTimeout(this.notificationTimeout);
+          }
+          this.notificationTimeout = setTimeout(() => {
+            this.hideNotification();
+          }, 5000);
+        }
+
+        hideNotification() {
+          const notification = document.querySelector("#notification");
+          if (notification) {
+            notification.classList.remove("show");
+          }
+        }
+      }
+
+      // Global hide function
+      window.hideNotification = function () {
+        const notification = document.querySelector("#notification");
+        if (notification) {
+          notification.classList.remove("show");
+        }
+      };
+
+      // Initialize
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => new AdminManager());
+      } else {
+        new AdminManager();
+      }
+    </script>
+  </body>
+</html>

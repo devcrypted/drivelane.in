@@ -1,0 +1,18 @@
+{
+  "name": "drivelane",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev ./public --compatibility-date=2024-11-11",
+    "dev:functions": "wrangler pages dev ./public --compatibility-date=2024-11-11 --local true",
+    "build": "echo Static site, nothing to build",
+    "migrate": "wrangler d1 migrations apply drivelane-db --local --persist-to=.wrangler/state",
+    "seed": "node scripts/seed.js",
+    "format": "prettier -w ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "wrangler": "^4.28.1"
+  }
+}

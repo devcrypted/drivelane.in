@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Icon Test</title>
+    <!-- Try Font Awesome first -->
+    <link rel="stylesheet" href="/fontawesome.css" id="fa-css">
+    <!-- Fallback to our custom icons -->
+    <link rel="stylesheet" href="/icons.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .icon-test {
+            font-size: 20px;
+            margin: 10px;
+            padding: 5px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .test-section {
+            background: #e9ecef;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hybrid Icon System Test</h1>
+    
+    <div class="test-section">
+        <h3>Your App Icons:</h3>
+        <div class="icon-test">
+            <i class="fas fa-home"></i> Home Navigation
+        </div>
+        <div class="icon-test">
+            <i class="fas fa-car"></i> Car Logo
+        </div>
+        <div class="icon-test">
+            <i class="fas fa-heart"></i> Favorites (Solid)
+        </div>
+        <div class="icon-test">
+            <i class="far fa-heart"></i> Favorites (Regular)
+        </div>
+        <div class="icon-test">
+            <i class="fas fa-phone"></i> Contact
+        </div>
+        <div class="icon-test">
+            <i class="fas fa-cog"></i> Settings
+        </div>
+        <div class="icon-test">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </div>
+        <div class="icon-test">
+            <i class="fas fa-chevron-down"></i> Dropdown
+        </div>
+    </div>
+    
+    <div id="status" class="test-section">
+        <h3>Icon Status:</h3>
+        <p id="result">Checking icons...</p>
+    </div>
+    
+    <script>
+        // Test icon loading and apply fallback if needed
+        function testIcons() {
+            const testIcon = document.querySelector('.fas.fa-home');
+            const beforeStyles = window.getComputedStyle(testIcon, '::before');
+            const content = beforeStyles.content;
+            
+            console.log('Icon test - content:', content);
+            console.log('Font family:', beforeStyles.fontFamily);
+            
+            const resultEl = document.getElementById('result');
+            
+            if (content && content !== 'none' && content !== '""') {
+                if (content.includes('\\f015') || content.includes('\uf015')) {
+                    resultEl.innerHTML = '<span style="color: green;">✓ Font Awesome loaded successfully!</span>';
+                } else {
+                    resultEl.innerHTML = '<span style="color: orange;">⚠ Font Awesome partially loaded</span>';
+                }
+            } else {
+                // Apply fallback
+                resultEl.innerHTML = '<span style="color: red;">✗ Font Awesome failed, applying emoji fallback...</span>';
+                applyFallback();
+            }
+        }
+        
+        function applyFallback() {
+            // Add fallback class to all icons
+            const icons = document.querySelectorAll('[class*="fa-"]');
+            icons.forEach(icon => {
+                icon.classList.add('fa-fallback');
+            });
+            
+            // Update result
+            setTimeout(() => {
+                document.getElementById('result').innerHTML += '<br><span style="color: blue;">📱 Emoji fallback applied!</span>';
+            }, 500);
+        }
+        
+        // Test after fonts should be loaded
+        window.addEventListener('load', () => {
+            setTimeout(testIcons, 1000);
+        });
+        
+        // Also test Font Awesome CSS loading
+        const faLink = document.getElementById('fa-css');
+        faLink.addEventListener('load', () => {
+            console.log('Font Awesome CSS loaded');
+        });
+        faLink.addEventListener('error', () => {
+            console.log('Font Awesome CSS failed to load');
+            applyFallback();
+        });
+    </script>
+</body>
+</html>

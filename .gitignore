@@ -1,0 +1,6 @@
+node_modules
+.DS_Store
+.env
+*.local
+wrangler.toml.local
+.wrangler
