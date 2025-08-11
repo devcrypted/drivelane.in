@@ -53,23 +53,44 @@ async function setupAuth() {
   const me = await api('/api/auth/me');
   area.innerHTML = '';
   if (me && me.user) {
-    const span = document.createElement('span');
-    span.className = 'nav-user';
-    span.innerHTML = `<img class="avatar" src="${me.user.profile_pic || '/avatar.png'}" alt="avatar"> <strong>${me.user.name || me.user.email}</strong>`;
-    const fav = document.createElement('a'); fav.href = '/favorites.html'; fav.className = 'btn'; fav.textContent = 'Favorites';
-  const admin = document.createElement('a'); if (me.user.is_admin === 1) { admin.href = '/admin.html'; admin.className = 'btn'; admin.textContent = 'Admin'; }
-    const logout = document.createElement('a'); logout.href = '/api/auth/logout'; logout.className = 'btn'; logout.textContent = 'Logout';
-  area.append(span, fav, ...(me.user.is_admin === 1 ? [admin] : []), logout);
+    // Profile avatar and name
+    const navUser = document.createElement('div');
+    navUser.className = 'nav-user';
+    navUser.tabIndex = 0;
+    navUser.innerHTML = `
+      <img class="avatar" src="${me.user.profile_pic || '/avatar.png'}" alt="avatar">
+      <span class="user-name">${me.user.name || me.user.email}</span>
+      <i class="fa fa-chevron-down" style="font-size:0.9em;color:#888;"></i>
+    `;
+    // Dropdown
+    const dropdown = document.createElement('div');
+    dropdown.className = 'profile-dropdown';
+    dropdown.innerHTML = `
+      <a href="/favorites.html"><i class="fa fa-heart"></i> Favorites</a>
+      ${me.user.is_admin === 1 ? '<a href="/admin.html"><i class="fa fa-cog"></i> Admin</a>' : ''}
+      <a href="/api/auth/logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    `;
+    navUser.appendChild(dropdown);
+    // Toggle dropdown
+    navUser.addEventListener('click', function(e) {
+      e.stopPropagation();
+      dropdown.classList.toggle('show');
+    });
+    // Hide dropdown on outside click
+    document.addEventListener('click', function() {
+      dropdown.classList.remove('show');
+    });
+    area.appendChild(navUser);
   } else {
-  const disclaimer = 'Your data is never used or spammed.';
-  const wrapper = document.createElement('div');
-  wrapper.style.display = 'flex';
-  wrapper.style.flexDirection = 'column';
-  wrapper.style.alignItems = 'flex-end';
-  const login = document.createElement('a'); login.href = '/api/auth/login'; login.className = 'btn primary'; login.textContent = 'Login with Google'; login.title = disclaimer;
-  const note = document.createElement('small'); note.className = 'muted'; note.textContent = disclaimer;
-  wrapper.append(login, note);
-  area.appendChild(wrapper);
+    const disclaimer = 'Your data is never used or spammed.';
+    const wrapper = document.createElement('div');
+    wrapper.style.display = 'flex';
+    wrapper.style.flexDirection = 'column';
+    wrapper.style.alignItems = 'flex-end';
+    const login = document.createElement('a'); login.href = '/api/auth/login'; login.className = 'btn primary'; login.textContent = 'Login with Google'; login.title = disclaimer;
+    const note = document.createElement('small'); note.className = 'muted'; note.textContent = disclaimer;
+    wrapper.append(login, note);
+    area.appendChild(wrapper);
   }
 }
 

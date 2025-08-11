@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">Browse Cars — Drivelane</title>
+    <meta
+      id="page-description"
+      name="description"
+      content="Browse our extensive collection of premium used cars with detailed information, photos, and competitive pricing."
+    />
+    <!-- Font Awesome with fallback -->
+    <link rel="stylesheet" href="/fontawesome.css" id="fa-css">
+    <link rel="stylesheet" href="/icons.css">
+    <link rel="stylesheet" href="/global-styles.css">
+
+    <style>
+      /* Filters Sidebar */
+      .content-wrapper {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: var(--space-8);
+        align-items: start;
+      }
+      
+      .filters-sidebar {
+        background: white;
+        border-radius: var(--radius-2xl);
+        padding: var(--space-6);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--gray-200);
+        position: sticky;
+        top: calc(4.5rem + var(--space-6));
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+      }
+      
+      .filters-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: var(--space-6);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      
+      .filter-group {
+        margin-bottom: var(--space-6);
+      }
+      
+      .filter-group:last-child {
+        margin-bottom: 0;
+      }
+      
+      .filter-label {
+        font-weight: 600;
+        color: var(--gray-800);
+        margin-bottom: var(--space-3);
+        display: block;
+        font-size: 0.9rem;
+      }
+      
+      .filter-input,
+      .filter-select {
+        width: 100%;
+        padding: var(--space-3);
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-lg);
+        font-size: 0.9rem;
+        transition: var(--transition-normal);
+      }
+      
+      .filter-input:focus,
+      .filter-select:focus {
+        outline: none;
+        border-color: var(--primary-500);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+      
+      .price-range {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: var(--space-2);
+        align-items: center;
+      }
+      
+      .price-range span {
+        text-align: center;
+        color: var(--gray-500);
+        font-size: 0.9rem;
+      }
+      
+      .filter-buttons {
+        display: flex;
+        gap: var(--space-3);
+        margin-top: var(--space-6);
+      }
+      
+      .apply-filters,
+      .clear-filters {
+        flex: 1;
+        padding: var(--space-3);
+        border-radius: var(--radius-lg);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition-normal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        font-size: 0.9rem;
+      }
+      
+      .apply-filters {
+        background: var(--primary-600);
+        color: white;
+        border: none;
+      }
+      
+      .apply-filters:hover {
+        background: var(--primary-700);
+      }
+      
+      .clear-filters {
+        background: var(--gray-100);
+        color: var(--gray-700);
+        border: 1px solid var(--gray-300);
+      }
+      
+      .clear-filters:hover {
+        background: var(--gray-200);
+      }
+
+      /* Cars Grid */
+      .cars-content {
+        min-height: 100vh;
+      }
+      
+      .cars-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-8);
+        flex-wrap: wrap;
+        gap: var(--space-4);
+      }
+      
+      .cars-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--gray-900);
+      }
+      
+      .cars-meta {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        color: var(--gray-600);
+      }
+      
+      .sort-select {
+        padding: var(--space-2) var(--space-3);
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-lg);
+        font-size: 0.9rem;
+        background: white;
+        cursor: pointer;
+      }
+      
+      .cars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: var(--space-8);
+      }
+      
+      .car-card {
+        background: white;
+        border-radius: var(--radius-2xl);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-normal);
+        border: 1px solid var(--gray-200);
+        position: relative;
+      }
+      
+      .car-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+      }
+      
+      .car-image-container {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .car-image {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        background: var(--gray-100);
+        transition: var(--transition-normal);
+      }
+      
+      .car-card:hover .car-image {
+        transform: scale(1.05);
+      }
+      
+      .favorite-btn {
+        position: absolute;
+        top: var(--space-4);
+        right: var(--space-4);
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition-normal);
+        backdrop-filter: blur(10px);
+      }
+      
+      .favorite-btn:hover {
+        background: white;
+        transform: scale(1.1);
+      }
+      
+      .favorite-btn.active {
+        background: var(--error-500);
+        color: white;
+      }
+      
+      .car-badge {
+        position: absolute;
+        top: var(--space-4);
+        left: var(--space-4);
+        background: var(--primary-600);
+        color: white;
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--radius-lg);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      
+      .car-content {
+        padding: var(--space-6);
+      }
+      
+      .car-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: var(--space-2);
+        line-height: 1.3;
+      }
+      
+      .car-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-600);
+        margin-bottom: var(--space-4);
+      }
+      
+      .car-specs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3);
+        margin-bottom: var(--space-6);
+      }
+      
+      .car-spec {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        color: var(--gray-600);
+        font-size: 0.9rem;
+      }
+      
+      .car-spec i {
+        color: var(--primary-500);
+        width: 16px;
+        text-align: center;
+      }
+      
+      .car-actions {
+        display: flex;
+        gap: var(--space-3);
+      }
+      
+      .car-btn {
+        flex: 1;
+        padding: var(--space-3);
+        border-radius: var(--radius-lg);
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: var(--transition-normal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        font-size: 0.9rem;
+      }
+      
+      .car-btn-primary {
+        background: var(--primary-600);
+        color: white;
+        border: none;
+      }
+      
+      .car-btn-primary:hover {
+        background: var(--primary-700);
+      }
+      
+      .car-btn-secondary {
+        background: var(--gray-100);
+        color: var(--gray-700);
+        border: 1px solid var(--gray-300);
+      }
+      
+      .car-btn-secondary:hover {
+        background: var(--gray-200);
+      }
+
+      /* Loading and Empty States */
+      .loading-state,
+      .empty-state {
+        text-align: center;
+        padding: var(--space-20) var(--space-4);
+        color: var(--gray-500);
+      }
+      
+      .empty-state h3 {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--gray-700);
+        margin-bottom: var(--space-4);
+      }
+      
+      .empty-state p {
+        margin-bottom: var(--space-6);
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-2);
+        margin-top: var(--space-12);
+      }
+      
+      .pagination-btn {
+        padding: var(--space-2) var(--space-4);
+        border: 2px solid var(--gray-300);
+        background: white;
+        color: var(--gray-700);
+        border-radius: var(--radius-lg);
+        cursor: pointer;
+        transition: var(--transition-normal);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+      }
+      
+      .pagination-btn:hover:not(.disabled) {
+        border-color: var(--primary-500);
+        color: var(--primary-600);
+      }
+      
+      .pagination-btn.active {
+        background: var(--primary-600);
+        color: white;
+        border-color: var(--primary-600);
+      }
+      
+      .pagination-btn.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .content-wrapper {
+          grid-template-columns: 1fr;
+          gap: var(--space-6);
+        }
+        
+        .filters-sidebar {
+          position: static;
+          max-height: none;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .cars-header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        
+        .cars-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .car-specs {
+          grid-template-columns: 1fr;
+        }
+        
+        .filter-buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <a href="/" class="logo">
+          <i class="fas fa-car"></i>
+          Drivelane
+        </a>
+        
+        <nav>
+          <ul class="nav">
+            <li><a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/car.html" class="nav-link active"><i class="fas fa-car"></i> Cars</a></li>
+            <li><a href="/favorites.html" class="nav-link"><i class="fas fa-heart"></i> Favorites</a></li>
+            <li><a href="/contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+          </ul>
+        </nav>
+        
+        <div class="auth-section">
+          <div id="auth-container">
+            <a href="/api/auth/login" class="auth-button">
+              <i class="fas fa-sign-in-alt"></i>
+              Sign In
+            </a>
+          </div>
+          
+          <div id="user-dropdown" class="user-dropdown" style="display: none;">
+            <div class="user-info" onclick="toggleDropdown()">
+              <div class="user-avatar" id="user-avatar"></div>
+              <span id="user-name"></span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="dropdown-menu" id="dropdown-menu">
+              <a href="/admin.html" class="dropdown-item" id="admin-link" style="display: none;">
+                <i class="fas fa-cog"></i>
+                Admin Dashboard
+              </a>
+              <a href="/favorites.html" class="dropdown-item">
+                <i class="fas fa-heart"></i>
+                My Favorites
+              </a>
+              <a href="/api/auth/logout" class="dropdown-item">
+                <i class="fas fa-sign-out-alt"></i>
+                Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">Browse Cars</h1>
+      <p class="page-description">Discover our extensive collection of premium used cars with detailed information and competitive pricing.</p>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+          <h2 class="filters-title">
+            <i class="fas fa-filter"></i>
+            Filters
+          </h2>
+          
+          <form id="filters-form">
+            <div class="filter-group">
+              <label class="filter-label">Make</label>
+              <select id="filter-make" name="make" class="filter-select">
+                <option value="">Any Make</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label class="filter-label">Model</label>
+              <select id="filter-model" name="model" class="filter-select">
+                <option value="">Any Model</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label class="filter-label">Year Range</label>
+              <div class="price-range">
+                <select id="filter-year-min" name="year-min" class="filter-select">
+                  <option value="">Min Year</option>
+                </select>
+                <span>to</span>
+                <select id="filter-year-max" name="year-max" class="filter-select">
+                  <option value="">Max Year</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <label class="filter-label">Price Range</label>
+              <div class="price-range">
+                <input type="number" id="filter-price-min" name="price-min" placeholder="Min Price" class="filter-input">
+                <span>to</span>
+                <input type="number" id="filter-price-max" name="price-max" placeholder="Max Price" class="filter-input">
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <label class="filter-label">Mileage</label>
+              <select id="filter-mileage" name="mileage" class="filter-select">
+                <option value="">Any Mileage</option>
+                <option value="0-25000">Under 25,000 km</option>
+                <option value="25000-50000">25,000 - 50,000 km</option>
+                <option value="50000-100000">50,000 - 100,000 km</option>
+                <option value="100000+">Over 100,000 km</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label class="filter-label">Fuel Type</label>
+              <select id="filter-fuel" name="fuel" class="filter-select">
+                <option value="">Any Fuel Type</option>
+                <option value="petrol">Petrol</option>
+                <option value="diesel">Diesel</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="electric">Electric</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label class="filter-label">Transmission</label>
+              <select id="filter-transmission" name="transmission" class="filter-select">
+                <option value="">Any Transmission</option>
+                <option value="manual">Manual</option>
+                <option value="automatic">Automatic</option>
+                <option value="cvt">CVT</option>
+              </select>
+            </div>
+            
+            <div class="filter-buttons">
+              <button type="submit" class="apply-filters">
+                <i class="fas fa-search"></i>
+                Apply Filters
+              </button>
+              <button type="button" class="clear-filters" onclick="clearFilters()">
+                <i class="fas fa-times"></i>
+                Clear All
+              </button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Cars Content -->
+        <div class="cars-content">
+          <div class="cars-header">
+            <div>
+              <h2 class="cars-title">Available Cars</h2>
+              <div class="cars-meta">
+                <span id="cars-count">Loading...</span>
+              </div>
+            </div>
+            
+            <select id="sort-select" class="sort-select">
+              <option value="newest">Newest First</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="year-new">Year: Newest First</option>
+              <option value="year-old">Year: Oldest First</option>
+              <option value="mileage-low">Mileage: Low to High</option>
+            </select>
+          </div>
+          
+          <div class="cars-grid" id="cars-grid">
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Loading cars...</p>
+            </div>
+          </div>
+          
+          <div class="pagination" id="pagination" style="display: none;">
+            <!-- Pagination will be generated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Drivelane</h3>
+          <p>Your trusted partner in finding the perfect used car. We combine quality, transparency, and excellent service to make car buying a delightful experience.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/car.html"><i class="fas fa-car"></i> Browse Cars</a></li>
+            <li><a href="/favorites.html"><i class="fas fa-heart"></i> Favorites</a></li>
+            <li><a href="/contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-search"></i> Car Search</a></li>
+            <li><a href="#"><i class="fas fa-clipboard-check"></i> Vehicle Inspection</a></li>
+            <li><a href="#"><i class="fas fa-file-contract"></i> Financing</a></li>
+            <li><a href="#"><i class="fas fa-tools"></i> After-Sales Service</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
+            <li><a href="mailto:info@drivelane.com"><i class="fas fa-envelope"></i> info@drivelane.com</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Main St, City, State</a></li>
+            <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Drivelane. All rights reserved. | Privacy Policy | Terms of Service</p>
+      </div>
+    </footer>
+
+    <!-- Load existing JavaScript -->
+    <script src="/js/app.js"></script>
+    <script src="/js/cars.js"></script>
+    <script>
+      // Initialize page
+      document.addEventListener('DOMContentLoaded', function() {
+        // Mark current page as active
+        const currentPage = window.location.pathname;
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === currentPage) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+      // Toggle dropdown menu
+      function toggleDropdown() {
+        const dropdown = document.getElementById('dropdown-menu');
+        dropdown.classList.toggle('show');
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(event) {
+        const dropdown = document.getElementById('user-dropdown');
+        if (!dropdown.contains(event.target)) {
+          document.getElementById('dropdown-menu').classList.remove('show');
+        }
+      });
+
+      // Clear filters function
+      function clearFilters() {
+        const form = document.getElementById('filters-form');
+        form.reset();
+        // Trigger filter update
+        if (window.applyFilters) {
+          window.applyFilters();
+        }
+      }
+    </script>
+  </body>
+</html>

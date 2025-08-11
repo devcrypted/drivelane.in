@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drivelane - Premium Used Cars</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <meta
+      name="description"
+      content="Discover premium used cars with detailed inspections, verified history, and competitive pricing."
+    />
+    <!-- Font Awesome with fallback -->
+    <link rel="stylesheet" href="/fontawesome.css" id="fa-css">
+    <link rel="stylesheet" href="/icons.css">
+    <link rel="stylesheet" href="/global-styles.css">
+    
+    <style>
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, var(--primary-600) 0%, var(--secondary-600) 100%);
+        color: white;
+        padding: var(--space-20) 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+        opacity: 0.3;
+      }
+      
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 var(--space-6);
+      }
+      
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: var(--space-6);
+        line-height: 1.1;
+      }
+      
+      .hero p {
+        font-size: 1.25rem;
+        margin-bottom: var(--space-8);
+        opacity: 0.9;
+        line-height: 1.6;
+      }
+      
+      .hero-cta {
+        display: flex;
+        gap: var(--space-4);
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      
+      .hero-btn {
+        padding: var(--space-4) var(--space-8);
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: var(--radius-xl);
+        transition: var(--transition-normal);
+      }
+      
+      .hero-btn-primary {
+        background: white;
+        color: var(--primary-600);
+        box-shadow: var(--shadow-lg);
+      }
+      
+      .hero-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-xl);
+      }
+      
+      .hero-btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+      }
+      
+      .hero-btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* Search Section */
+      .search-section {
+        background: white;
+        padding: var(--space-12) 0;
+        box-shadow: var(--shadow-lg);
+        margin-top: -var(--space-16);
+        position: relative;
+        z-index: 10;
+        border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+      }
+      
+      .search-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 var(--space-6);
+      }
+      
+      .search-title {
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: var(--space-8);
+      }
+      
+      .search-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--space-4);
+        margin-bottom: var(--space-8);
+      }
+      
+      .search-field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+      
+      .search-field label {
+        font-weight: 600;
+        color: var(--gray-700);
+        font-size: 0.9rem;
+      }
+      
+      .search-input,
+      .search-select {
+        padding: var(--space-3) var(--space-4);
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-lg);
+        font-size: 1rem;
+        transition: var(--transition-normal);
+        background: white;
+      }
+      
+      .search-input:focus,
+      .search-select:focus {
+        outline: none;
+        border-color: var(--primary-500);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+      
+      .search-submit {
+        grid-column: 1 / -1;
+        justify-self: center;
+        padding: var(--space-4) var(--space-12);
+        background: linear-gradient(135deg, var(--primary-600) 0%, var(--secondary-600) 100%);
+        color: white;
+        border: none;
+        border-radius: var(--radius-xl);
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition-normal);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      
+      .search-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* Cars Grid */
+      .cars-section {
+        padding: var(--space-16) 0;
+      }
+      
+      .cars-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-8);
+      }
+      
+      .cars-title {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+      }
+      
+      .view-all-btn {
+        padding: var(--space-3) var(--space-6);
+        background: var(--primary-50);
+        color: var(--primary-600);
+        border: 2px solid var(--primary-200);
+        border-radius: var(--radius-lg);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition-normal);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      
+      .view-all-btn:hover {
+        background: var(--primary-100);
+        border-color: var(--primary-300);
+        transform: translateX(4px);
+      }
+      
+      .cars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: var(--space-8);
+      }
+      
+      .car-card {
+        background: white;
+        border-radius: var(--radius-2xl);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-normal);
+        border: 1px solid var(--gray-200);
+      }
+      
+      .car-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+      }
+      
+      .car-image {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        background: var(--gray-100);
+      }
+      
+      .car-content {
+        padding: var(--space-6);
+      }
+      
+      .car-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: var(--space-2);
+      }
+      
+      .car-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-600);
+        margin-bottom: var(--space-4);
+      }
+      
+      .car-specs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3);
+        margin-bottom: var(--space-6);
+      }
+      
+      .car-spec {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        color: var(--gray-600);
+        font-size: 0.9rem;
+      }
+      
+      .car-spec i {
+        color: var(--primary-500);
+        width: 16px;
+        text-align: center;
+      }
+      
+      .car-actions {
+        display: flex;
+        gap: var(--space-3);
+      }
+      
+      .car-btn {
+        flex: 1;
+        padding: var(--space-3);
+        border-radius: var(--radius-lg);
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: var(--transition-normal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+      }
+      
+      .car-btn-primary {
+        background: var(--primary-600);
+        color: white;
+      }
+      
+      .car-btn-primary:hover {
+        background: var(--primary-700);
+      }
+      
+      .car-btn-secondary {
+        background: var(--gray-100);
+        color: var(--gray-700);
+        border: 1px solid var(--gray-300);
+      }
+      
+      .car-btn-secondary:hover {
+        background: var(--gray-200);
+      }
+
+      /* Features Section */
+      .features-section {
+        background: var(--gray-100);
+        padding: var(--space-20) 0;
+      }
+      
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--space-8);
+      }
+      
+      .feature-card {
+        background: white;
+        padding: var(--space-8);
+        border-radius: var(--radius-2xl);
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-200);
+        transition: var(--transition-normal);
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto var(--space-6);
+        color: white;
+        font-size: 2rem;
+      }
+      
+      .feature-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: var(--space-4);
+      }
+      
+      .feature-description {
+        color: var(--gray-600);
+        line-height: 1.6;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        
+        .hero-cta {
+          flex-direction: column;
+        }
+        
+        .search-form {
+          grid-template-columns: 1fr;
+        }
+        
+        .cars-header {
+          flex-direction: column;
+          gap: var(--space-4);
+          text-align: center;
+        }
+        
+        .cars-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <a href="/" class="logo">
+          <i class="fas fa-car"></i>
+          Drivelane
+        </a>
+        
+        <nav>
+          <ul class="nav">
+            <li><a href="/" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/car.html" class="nav-link"><i class="fas fa-car"></i> Cars</a></li>
+            <li><a href="/favorites.html" class="nav-link"><i class="fas fa-heart"></i> Favorites</a></li>
+            <li><a href="/contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+          </ul>
+        </nav>
+        
+        <div class="auth-section">
+          <div id="auth-area">
+            <!-- Auth UI will be dynamically created by main.js -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Find Your Perfect Car</h1>
+        <p>Discover premium used cars with detailed inspections, verified history, and competitive pricing. Your dream car is just a click away.</p>
+        <div class="hero-cta">
+          <a href="/car.html" class="btn hero-btn hero-btn-primary">
+            <i class="fas fa-search"></i>
+            Browse Cars
+          </a>
+          <a href="/contact.html" class="btn hero-btn hero-btn-secondary">
+            <i class="fas fa-phone"></i>
+            Get Expert Help
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <div class="search-container">
+        <h2 class="search-title">Quick Car Search</h2>
+        <form class="search-form" id="quick-search-form">
+          <div class="search-field">
+            <label for="make">Make</label>
+            <select id="make" name="make" class="search-select">
+              <option value="">Any Make</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="model">Model</label>
+            <select id="model" name="model" class="search-select">
+              <option value="">Any Model</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="year-filter">Year</label>
+            <select id="year-filter" name="year" class="search-select">
+              <option value="">Any Year</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="price-max">Max Price</label>
+            <input type="number" id="price-max" name="price-max" placeholder="Enter max price" class="search-input">
+          </div>
+          <button type="submit" class="search-submit">
+            <i class="fas fa-search"></i>
+            Search Cars
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Featured Cars Section -->
+      <section class="cars-section">
+        <div class="cars-header">
+          <h2 class="cars-title">Featured Cars</h2>
+          <a href="/car.html" class="view-all-btn">
+            View All Cars
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        
+        <div class="cars-grid" id="car-list">
+          <div class="loading">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section">
+        <div class="main-content">
+          <div class="page-header">
+            <h2 class="page-title">Why Choose Drivelane?</h2>
+            <p class="page-description">We provide the most comprehensive car buying experience with quality assurance and expert service.</p>
+          </div>
+          
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h3 class="feature-title">Quality Guaranteed</h3>
+              <p class="feature-description">Every car undergoes rigorous inspection and comes with a detailed quality report. We ensure transparency and reliability.</p>
+            </div>
+            
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-file-alt"></i>
+              </div>
+              <h3 class="feature-title">Verified History</h3>
+              <p class="feature-description">Complete vehicle history reports including accident records, service history, and ownership details.</p>
+            </div>
+            
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-handshake"></i>
+              </div>
+              <h3 class="feature-title">Expert Support</h3>
+              <p class="feature-description">Our team of automotive experts is here to guide you through every step of your car buying journey.</p>
+            </div>
+            
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-tags"></i>
+              </div>
+              <h3 class="feature-title">Best Prices</h3>
+              <p class="feature-description">Competitive pricing with no hidden fees. Get the best value for your money with our transparent pricing policy.</p>
+            </div>
+            
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-tools"></i>
+              </div>
+              <h3 class="feature-title">After-Sales Service</h3>
+              <p class="feature-description">Comprehensive after-sales support including warranty, maintenance, and service recommendations.</p>
+            </div>
+            
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <h3 class="feature-title">Quick Process</h3>
+              <p class="feature-description">Streamlined buying process with minimal paperwork and quick financing options to get you on the road faster.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Drivelane</h3>
+          <p>Your trusted partner in finding the perfect used car. We combine quality, transparency, and excellent service to make car buying a delightful experience.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/car.html"><i class="fas fa-car"></i> Browse Cars</a></li>
+            <li><a href="/favorites.html"><i class="fas fa-heart"></i> Favorites</a></li>
+            <li><a href="/contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-search"></i> Car Search</a></li>
+            <li><a href="#"><i class="fas fa-clipboard-check"></i> Vehicle Inspection</a></li>
+            <li><a href="#"><i class="fas fa-file-contract"></i> Financing</a></li>
+            <li><a href="#"><i class="fas fa-tools"></i> After-Sales Service</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
+            <li><a href="mailto:info@drivelane.com"><i class="fas fa-envelope"></i> info@drivelane.com</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Main St, City, State</a></li>
+            <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2025</span> Drivelane. All rights reserved. | Privacy Policy | Terms of Service</p>
+      </div>
+    </footer>
+
+    <!-- Load existing JavaScript -->
+    <script type="module" src="/main.js"></script>
+    <script>
+      // Initialize page
+      document.addEventListener('DOMContentLoaded', function() {
+        // Mark current page as active
+        const currentPage = window.location.pathname;
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === currentPage || (currentPage === '/' && link.getAttribute('href') === '/')) {
+            link.classList.add('active');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

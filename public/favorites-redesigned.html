@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites — Drivelane</title>
+    <meta name="description" content="View your favorite cars saved on Drivelane. Easy access to your preferred vehicles.">
+    <!-- Font Awesome with fallback -->
+    <link rel="stylesheet" href="/fontawesome.css" id="fa-css">
+    <link rel="stylesheet" href="/icons.css">
+    <link rel="stylesheet" href="/global-styles.css">
+    
+    <style>
+        /* Favorites specific styles */
+        .favorites-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+            flex-wrap: wrap;
+            gap: var(--space-4);
+        }
+        
+        .favorites-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .favorites-count {
+            background: var(--primary-100);
+            color: var(--primary-700);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-xl);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .favorites-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+        
+        .clear-all-btn {
+            padding: var(--space-3) var(--space-6);
+            background: var(--error-50);
+            color: var(--error-600);
+            border: 2px solid var(--error-200);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            cursor: pointer;
+        }
+        
+        .clear-all-btn:hover {
+            background: var(--error-100);
+            border-color: var(--error-300);
+        }
+        
+        .view-all-btn {
+            padding: var(--space-3) var(--space-6);
+            background: var(--primary-50);
+            color: var(--primary-600);
+            border: 2px solid var(--primary-200);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .view-all-btn:hover {
+            background: var(--primary-100);
+            border-color: var(--primary-300);
+        }
+
+        /* Cars Grid */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-8);
+        }
+        
+        .favorite-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            border: 1px solid var(--gray-200);
+            position: relative;
+        }
+        
+        .favorite-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .car-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .car-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            background: var(--gray-100);
+            transition: var(--transition-normal);
+        }
+        
+        .favorite-card:hover .car-image {
+            transform: scale(1.05);
+        }
+        
+        .remove-favorite {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            width: 40px;
+            height: 40px;
+            background: var(--error-500);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .remove-favorite:hover {
+            background: var(--error-600);
+            transform: scale(1.1);
+        }
+        
+        .favorite-badge {
+            position: absolute;
+            top: var(--space-4);
+            left: var(--space-4);
+            background: var(--primary-600);
+            color: white;
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-lg);
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+        
+        .car-content {
+            padding: var(--space-6);
+        }
+        
+        .car-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+            line-height: 1.3;
+        }
+        
+        .car-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-600);
+            margin-bottom: var(--space-4);
+        }
+        
+        .car-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+        
+        .car-spec {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        
+        .car-spec i {
+            color: var(--primary-500);
+            width: 16px;
+            text-align: center;
+        }
+        
+        .car-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+        
+        .car-btn {
+            flex: 1;
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            font-size: 0.9rem;
+        }
+        
+        .car-btn-primary {
+            background: var(--primary-600);
+            color: white;
+            border: none;
+        }
+        
+        .car-btn-primary:hover {
+            background: var(--primary-700);
+        }
+        
+        .car-btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+        
+        .car-btn-secondary:hover {
+            background: var(--gray-200);
+        }
+
+        /* Empty State */
+        .empty-favorites {
+            text-align: center;
+            padding: var(--space-20) var(--space-4);
+            background: white;
+            border-radius: var(--radius-2xl);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--gray-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+            color: var(--gray-400);
+            font-size: 3rem;
+        }
+        
+        .empty-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-700);
+            margin-bottom: var(--space-4);
+        }
+        
+        .empty-description {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: var(--space-8);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .browse-cars-btn {
+            padding: var(--space-4) var(--space-8);
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--secondary-600) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-xl);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-normal);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .browse-cars-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Loading State */
+        .loading-favorites {
+            text-align: center;
+            padding: var(--space-20) var(--space-4);
+        }
+
+        /* Success Message */
+        .success-message {
+            background: var(--success-50);
+            color: var(--success-700);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            border: 1px solid var(--success-200);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .favorites-header {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            
+            .favorites-title {
+                justify-content: center;
+                font-size: 2rem;
+            }
+            
+            .favorites-actions {
+                justify-content: center;
+            }
+            
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .car-specs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">
+                <i class="fas fa-car"></i>
+                Drivelane
+            </a>
+            
+            <nav>
+                <ul class="nav">
+                    <li><a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/car.html" class="nav-link"><i class="fas fa-car"></i> Cars</a></li>
+                    <li><a href="/favorites.html" class="nav-link active"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="/contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-section">
+                <div id="auth-container">
+                    <a href="/api/auth/login" class="auth-button">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </a>
+                </div>
+                
+                <div id="user-dropdown" class="user-dropdown" style="display: none;">
+                    <div class="user-info" onclick="toggleDropdown()">
+                        <div class="user-avatar" id="user-avatar"></div>
+                        <span id="user-name"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <a href="/admin.html" class="dropdown-item" id="admin-link" style="display: none;">
+                            <i class="fas fa-cog"></i>
+                            Admin Dashboard
+                        </a>
+                        <a href="/favorites.html" class="dropdown-item">
+                            <i class="fas fa-heart"></i>
+                            My Favorites
+                        </a>
+                        <a href="/api/auth/logout" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">My Favorites</h1>
+        <p class="page-description">Keep track of cars you're interested in and compare them easily.</p>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Success Message (hidden by default) -->
+        <div id="success-message" class="success-message" style="display: none;">
+            <i class="fas fa-check-circle"></i>
+            <span id="success-text"></span>
+        </div>
+
+        <!-- Favorites Header -->
+        <div class="favorites-header" id="favorites-header" style="display: none;">
+            <div>
+                <h2 class="favorites-title">
+                    <i class="fas fa-heart"></i>
+                    My Favorite Cars
+                    <span class="favorites-count" id="favorites-count">0 cars</span>
+                </h2>
+            </div>
+            
+            <div class="favorites-actions">
+                <a href="/car.html" class="view-all-btn">
+                    <i class="fas fa-search"></i>
+                    Browse More Cars
+                </a>
+                <button class="clear-all-btn" onclick="clearAllFavorites()" id="clear-all-btn">
+                    <i class="fas fa-trash"></i>
+                    Clear All
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-favorites" id="loading-state">
+            <div class="spinner"></div>
+            <p>Loading your favorites...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-favorites" id="empty-state" style="display: none;">
+            <div class="empty-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h2 class="empty-title">No Favorites Yet</h2>
+            <p class="empty-description">
+                You haven't saved any cars to your favorites yet. Browse our collection and click the heart icon on cars you're interested in to save them here.
+            </p>
+            <a href="/car.html" class="browse-cars-btn">
+                <i class="fas fa-search"></i>
+                Browse Cars
+            </a>
+        </div>
+
+        <!-- Favorites Grid -->
+        <div class="favorites-grid" id="favorites-grid">
+            <!-- Favorites will be loaded here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Drivelane</h3>
+                <p>Your trusted partner in finding the perfect used car. We combine quality, transparency, and excellent service to make car buying a delightful experience.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/car.html"><i class="fas fa-car"></i> Browse Cars</a></li>
+                    <li><a href="/favorites.html"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="/contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-search"></i> Car Search</a></li>
+                    <li><a href="#"><i class="fas fa-clipboard-check"></i> Vehicle Inspection</a></li>
+                    <li><a href="#"><i class="fas fa-file-contract"></i> Financing</a></li>
+                    <li><a href="#"><i class="fas fa-tools"></i> After-Sales Service</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
+                    <li><a href="mailto:info@drivelane.com"><i class="fas fa-envelope"></i> info@drivelane.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Main St, City, State</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Drivelane. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <!-- Load existing JavaScript -->
+    <script src="/js/app.js"></script>
+    <script src="/js/favorites.js"></script>
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mark current page as active
+            const currentPage = window.location.pathname;
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Toggle dropdown menu
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdown-menu');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('user-dropdown');
+            if (!dropdown.contains(event.target)) {
+                document.getElementById('dropdown-menu').classList.remove('show');
+            }
+        });
+
+        // Clear all favorites function
+        function clearAllFavorites() {
+            if (confirm('Are you sure you want to remove all favorites? This action cannot be undone.')) {
+                // Call the existing clearAllFavorites function if it exists
+                if (window.clearAllFavorites) {
+                    window.clearAllFavorites();
+                } else {
+                    // Fallback implementation
+                    localStorage.removeItem('favorites');
+                    showSuccessMessage('All favorites have been cleared');
+                    loadFavorites();
+                }
+            }
+        }
+
+        // Show success message
+        function showSuccessMessage(message) {
+            const messageEl = document.getElementById('success-message');
+            const textEl = document.getElementById('success-text');
+            textEl.textContent = message;
+            messageEl.style.display = 'flex';
+            
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Drivelane</title>
+    <link rel="stylesheet" href="/fontawesome.css" id="fa-css">
+    <link rel="stylesheet" href="/icons.css">
+    <link rel="stylesheet" href="/global-styles.css">
+    
+    <style>
+        /* Admin specific styles */
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--secondary-600) 100%);
+            color: white;
+            padding: var(--space-8) 0;
+            margin-bottom: var(--space-8);
+        }
+        
+        .admin-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+        }
+        
+        .admin-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .admin-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-top: var(--space-2);
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+        
+        .admin-btn {
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+        
+        .admin-btn-primary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .admin-btn-primary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .admin-btn-secondary {
+            background: white;
+            color: var(--primary-600);
+            border: 2px solid white;
+        }
+        
+        .admin-btn-secondary:hover {
+            background: var(--gray-50);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-8);
+        }
+
+        /* Stats Cards */
+        .stats-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-normal);
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .stat-icon.cars {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+        }
+        
+        .stat-icon.users {
+            background: linear-gradient(135deg, var(--secondary-500) 0%, var(--secondary-600) 100%);
+        }
+        
+        .stat-icon.favorites {
+            background: linear-gradient(135deg, var(--error-500) 0%, var(--error-600) 100%);
+        }
+        
+        .stat-icon.contacts {
+            background: linear-gradient(135deg, var(--success-500) 0%, var(--success-600) 100%);
+        }
+        
+        .stat-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin: 0;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-600);
+            margin: var(--space-2) 0;
+        }
+        
+        .stat-description {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* Main Panel */
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+        
+        .panel {
+            background: white;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gray-50);
+        }
+        
+        .panel-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+        
+        .panel-body {
+            padding: var(--space-6);
+        }
+
+        /* Cars Management */
+        .cars-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-4);
+        }
+        
+        .cars-table th,
+        .cars-table td {
+            padding: var(--space-3);
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cars-table th {
+            background: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-800);
+            font-size: 0.9rem;
+        }
+        
+        .cars-table td {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+        
+        .car-thumbnail {
+            width: 60px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: var(--space-2);
+        }
+        
+        .action-btn {
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+        
+        .action-btn.edit {
+            background: var(--primary-100);
+            color: var(--primary-600);
+        }
+        
+        .action-btn.edit:hover {
+            background: var(--primary-200);
+        }
+        
+        .action-btn.delete {
+            background: var(--error-100);
+            color: var(--error-600);
+        }
+        
+        .action-btn.delete:hover {
+            background: var(--error-200);
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-6);
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--gray-800);
+            font-size: 0.9rem;
+        }
+        
+        .form-input,
+        .form-textarea,
+        .form-select {
+            padding: var(--space-3);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            font-size: 0.95rem;
+            transition: var(--transition-normal);
+            font-family: var(--font-sans);
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Loading and Empty States */
+        .loading-state {
+            text-align: center;
+            padding: var(--space-12) var(--space-4);
+            color: var(--gray-500);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: var(--space-12) var(--space-4);
+            color: var(--gray-500);
+        }
+        
+        .empty-state h3 {
+            color: var(--gray-700);
+            margin-bottom: var(--space-4);
+            font-family: var(--font-display);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-6);
+            }
+            
+            .stats-section {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: var(--space-4);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .admin-title {
+                font-size: 2rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-4);
+            }
+            
+            .cars-table {
+                font-size: 0.8rem;
+            }
+            
+            .cars-table th,
+            .cars-table td {
+                padding: var(--space-2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">
+                <i class="fas fa-car"></i>
+                Drivelane
+            </a>
+            
+            <nav>
+                <ul class="nav">
+                    <li><a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/car.html" class="nav-link"><i class="fas fa-car"></i> Cars</a></li>
+                    <li><a href="/favorites.html" class="nav-link"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="/contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-section">
+                <div id="auth-container">
+                    <a href="/api/auth/login" class="auth-button">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </a>
+                </div>
+                
+                <div id="user-dropdown" class="user-dropdown" style="display: none;">
+                    <div class="user-info" onclick="toggleDropdown()">
+                        <div class="user-avatar" id="user-avatar"></div>
+                        <span id="user-name"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <a href="/admin.html" class="dropdown-item active">
+                            <i class="fas fa-cog"></i>
+                            Admin Dashboard
+                        </a>
+                        <a href="/favorites.html" class="dropdown-item">
+                            <i class="fas fa-heart"></i>
+                            My Favorites
+                        </a>
+                        <a href="/api/auth/logout" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="admin-header-content">
+            <div>
+                <h1 class="admin-title">Admin Dashboard</h1>
+                <p class="admin-subtitle">Manage your car inventory and monitor system activity</p>
+            </div>
+            <div class="admin-actions">
+                <button class="admin-btn admin-btn-primary" onclick="showAddCarForm()">
+                    <i class="fas fa-plus"></i>
+                    Add New Car
+                </button>
+                <a href="/" class="admin-btn admin-btn-secondary">
+                    <i class="fas fa-external-link-alt"></i>
+                    View Site
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-grid">
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stats-card">
+                <div class="stat-header">
+                    <div class="stat-icon cars">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Cars</h3>
+                        <div class="stat-number" id="total-cars">0</div>
+                        <div class="stat-description">Available in inventory</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stat-header">
+                    <div class="stat-icon users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Active Users</h3>
+                        <div class="stat-number" id="total-users">0</div>
+                        <div class="stat-description">Registered users</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stat-header">
+                    <div class="stat-icon favorites">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Favorites</h3>
+                        <div class="stat-number" id="total-favorites">0</div>
+                        <div class="stat-description">Cars saved as favorites</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stat-header">
+                    <div class="stat-icon contacts">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Contact Messages</h3>
+                        <div class="stat-number" id="total-contacts">0</div>
+                        <div class="stat-description">Pending inquiries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Panel -->
+        <div class="main-panel">
+            <!-- Cars Management -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <i class="fas fa-car"></i>
+                        Car Inventory
+                    </h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-secondary" onclick="refreshCarsList()">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+                        </button>
+                        <button class="btn btn-primary" onclick="showAddCarForm()">
+                            <i class="fas fa-plus"></i>
+                            Add Car
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="cars-loading" class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading cars...</p>
+                    </div>
+                    
+                    <div id="cars-empty" class="empty-state" style="display: none;">
+                        <h3>No Cars Available</h3>
+                        <p>Start by adding your first car to the inventory.</p>
+                    </div>
+                    
+                    <div id="cars-table-container" style="display: none;">
+                        <table class="cars-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Car Details</th>
+                                    <th>Price</th>
+                                    <th>Year</th>
+                                    <th>Mileage</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cars-table-body">
+                                <!-- Cars will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add/Edit Car Form -->
+            <div class="panel" id="car-form-panel" style="display: none;">
+                <div class="panel-header">
+                    <h2 class="panel-title" id="form-title">
+                        <i class="fas fa-plus"></i>
+                        Add New Car
+                    </h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-secondary" onclick="hideCarForm()">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <form id="car-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Make *</label>
+                                <input type="text" id="car-make" name="make" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Model *</label>
+                                <input type="text" id="car-model" name="model" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Year *</label>
+                                <input type="number" id="car-year" name="year" class="form-input" min="1990" max="2025" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Price *</label>
+                                <input type="number" id="car-price" name="price" class="form-input" min="0" step="100" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Mileage (km) *</label>
+                                <input type="number" id="car-mileage" name="mileage" class="form-input" min="0" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Fuel Type *</label>
+                                <select id="car-fuel" name="fuel" class="form-select" required>
+                                    <option value="">Select fuel type</option>
+                                    <option value="petrol">Petrol</option>
+                                    <option value="diesel">Diesel</option>
+                                    <option value="hybrid">Hybrid</option>
+                                    <option value="electric">Electric</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Transmission *</label>
+                                <select id="car-transmission" name="transmission" class="form-select" required>
+                                    <option value="">Select transmission</option>
+                                    <option value="manual">Manual</option>
+                                    <option value="automatic">Automatic</option>
+                                    <option value="cvt">CVT</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Color</label>
+                                <input type="text" id="car-color" name="color" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Image URL</label>
+                                <input type="url" id="car-image" name="image" class="form-input" placeholder="https://example.com/car-image.jpg">
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label class="form-label">Description</label>
+                                <textarea id="car-description" name="description" class="form-textarea" rows="4" placeholder="Enter car description..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-6); display: flex; gap: var(--space-3); justify-content: flex-end;">
+                            <button type="button" class="btn btn-secondary" onclick="hideCarForm()">
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submit-car-btn">
+                                <i class="fas fa-save"></i>
+                                Save Car
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Drivelane</h3>
+                <p>Your trusted partner in finding the perfect used car. We combine quality, transparency, and excellent service to make car buying a delightful experience.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/car.html"><i class="fas fa-car"></i> Browse Cars</a></li>
+                    <li><a href="/favorites.html"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="/contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-search"></i> Car Search</a></li>
+                    <li><a href="#"><i class="fas fa-clipboard-check"></i> Vehicle Inspection</a></li>
+                    <li><a href="#"><i class="fas fa-file-contract"></i> Financing</a></li>
+                    <li><a href="#"><i class="fas fa-tools"></i> After-Sales Service</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
+                    <li><a href="mailto:info@drivelane.com"><i class="fas fa-envelope"></i> info@drivelane.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Main St, City, State</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Drivelane. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <!-- Load existing JavaScript -->
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // No need to mark nav as active since admin is not in main nav
+        });
+
+        // Toggle dropdown menu
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdown-menu');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('user-dropdown');
+            if (!dropdown.contains(event.target)) {
+                document.getElementById('dropdown-menu').classList.remove('show');
+            }
+        });
+
+        // Show add car form
+        function showAddCarForm() {
+            const panel = document.getElementById('car-form-panel');
+            const title = document.getElementById('form-title');
+            const form = document.getElementById('car-form');
+            
+            title.innerHTML = '<i class="fas fa-plus"></i> Add New Car';
+            form.reset();
+            panel.style.display = 'block';
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Hide car form
+        function hideCarForm() {
+            const panel = document.getElementById('car-form-panel');
+            panel.style.display = 'none';
+        }
+
+        // Refresh cars list
+        function refreshCarsList() {
+            if (window.loadCars) {
+                window.loadCars();
+            } else {
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

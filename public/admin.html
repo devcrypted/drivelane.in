@@ -6,736 +6,781 @@
     <title>Admin Dashboard — Drivelane</title>
     <link rel="stylesheet" href="/fontawesome.css" id="fa-css">
     <link rel="stylesheet" href="/icons.css">
-    <link rel="stylesheet" href="/premium-styles.css">
+    <link rel="stylesheet" href="/global-styles.css">
     
     <style>
-        /* Reset and base styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* Admin specific styles */
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--secondary-600) 100%);
+            color: white;
+            padding: var(--space-8) 0;
+            margin-bottom: var(--space-8);
         }
         
-        body {
-            font-family: var(--font-primary);
-            line-height: 1.6;
-            color: var(--gray-700);
-            background-color: var(--gray-50);
-        }
-        
-        /* Header */
-        .header {
-            background: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
-        .header-content {
+        .admin-header-content {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 1rem 2rem;
+            padding: 0 var(--space-6);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-4);
         }
         
-        .header h1 {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #1f2937;
+        .admin-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
         }
         
-        .header-actions {
+        .admin-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-top: var(--space-2);
+        }
+        
+        .admin-actions {
             display: flex;
-            gap: 1rem;
+            gap: var(--space-3);
         }
         
-        .btn {
-            padding: 0.5rem 1rem;
-            border-radius: 0.375rem;
-            font-weight: 500;
+        .admin-btn {
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
             text-decoration: none;
-            border: 1px solid #d1d5db;
-            background: white;
-            color: #374151;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
             cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.875rem;
+            border: none;
+            font-size: 0.95rem;
         }
         
-        .btn:hover {
-            background: #f3f4f6;
-        }
-        
-        .btn-primary {
-            background: #2563eb;
+        .admin-btn-primary {
+            background: rgba(255, 255, 255, 0.15);
             color: white;
-            border-color: #2563eb;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
         }
         
-        .btn-primary:hover {
-            background: #1d4ed8;
+        .admin-btn-primary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
         }
         
-        .btn-danger {
-            background: #dc2626;
-            color: white;
-            border-color: #dc2626;
+        .admin-btn-secondary {
+            background: white;
+            color: var(--primary-600);
+            border: 2px solid white;
         }
         
-        .btn-danger:hover {
-            background: #b91c1c;
+        .admin-btn-secondary:hover {
+            background: var(--gray-50);
         }
-        
-        /* Main content */
-        .main-content {
+
+        /* Dashboard Grid */
+        .dashboard-grid {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 0 var(--space-6);
             display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 2rem;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-8);
+        }
+
+        /* Stats Cards */
+        .stats-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
         }
         
-        /* Panel */
+        .stats-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-normal);
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .stat-icon.cars {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+        }
+        
+        .stat-icon.users {
+            background: linear-gradient(135deg, var(--secondary-500) 0%, var(--secondary-600) 100%);
+        }
+        
+        .stat-icon.favorites {
+            background: linear-gradient(135deg, var(--error-500) 0%, var(--error-600) 100%);
+        }
+        
+        .stat-icon.contacts {
+            background: linear-gradient(135deg, var(--success-500) 0%, var(--success-600) 100%);
+        }
+        
+        .stat-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin: 0;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-600);
+            margin: var(--space-2) 0;
+        }
+        
+        .stat-description {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* Main Panel */
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+        
         .panel {
             background: white;
-            border-radius: 0.5rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            border: 1px solid #e5e7eb;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
         }
         
         .panel-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid #e5e7eb;
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--gray-200);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: var(--gray-50);
         }
         
-        .panel h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #1f2937;
+        .panel-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: var(--space-3);
         }
         
         .panel-body {
-            padding: 1.5rem;
+            padding: var(--space-6);
         }
-        
-        /* Search */
-        .search-section {
-            margin-bottom: 1.5rem;
-        }
-        
-        .search-input {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #d1d5db;
-            border-radius: 0.375rem;
-            font-size: 1rem;
-            outline: none;
-        }
-        
-        .search-input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-        
-        /* Table */
-        .table-container {
-            overflow-x: auto;
-        }
-        
-        .table {
+
+        /* Cars Management */
+        .cars-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.875rem;
+            margin-top: var(--space-4);
         }
         
-        .table th {
-            background: #f9fafb;
-            padding: 0.75rem;
+        .cars-table th,
+        .cars-table td {
+            padding: var(--space-3);
             text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cars-table th {
+            background: var(--gray-50);
             font-weight: 600;
-            color: #374151;
-            border-bottom: 1px solid #e5e7eb;
+            color: var(--gray-800);
+            font-size: 0.9rem;
         }
         
-        .table td {
-            padding: 1rem 0.75rem;
-            border-bottom: 1px solid #e5e7eb;
+        .cars-table td {
+            color: var(--gray-700);
+            font-size: 0.9rem;
         }
         
-        .table tr:hover {
-            background: #f9fafb;
+        .car-thumbnail {
+            width: 60px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
         }
         
-        .table .actions {
+        .action-buttons {
             display: flex;
-            gap: 0.375rem;
-            align-items: center;
+            gap: var(--space-2);
         }
         
-        .table .actions button {
-            padding: 0.375rem 0.75rem;
-            font-size: 0.75rem;
-            min-width: 60px;
-            height: 32px;
-            display: inline-flex;
+        .action-btn {
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 0.25rem;
+            width: 32px;
+            height: 32px;
         }
         
-        .table .actions .btn-sm {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.75rem;
-            min-width: 50px;
-            height: 28px;
+        .action-btn.edit {
+            background: var(--primary-100);
+            color: var(--primary-600);
         }
         
-        /* Form */
+        .action-btn.edit:hover {
+            background: var(--primary-200);
+        }
+        
+        .action-btn.delete {
+            background: var(--error-100);
+            color: var(--error-600);
+        }
+        
+        .action-btn.delete:hover {
+            background: var(--error-200);
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-6);
+        }
+        
         .form-group {
-            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
         }
         
         .form-label {
-            display: block;
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-            color: #374151;
-            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            font-size: 0.9rem;
         }
         
-        .form-input, .form-textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #d1d5db;
-            border-radius: 0.375rem;
-            font-size: 0.875rem;
+        .form-input,
+        .form-textarea,
+        .form-select {
+            padding: var(--space-3);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            font-size: 0.95rem;
+            transition: var(--transition-normal);
+            font-family: var(--font-sans);
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
             outline: none;
-        }
-        
-        .form-input:focus, .form-textarea:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
         
         .form-textarea {
-            min-height: 4rem;
             resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Loading and Empty States */
+        .loading-state {
+            text-align: center;
+            padding: var(--space-12) var(--space-4);
+            color: var(--gray-500);
         }
         
-        .form-help {
-            font-size: 0.75rem;
-            color: #6b7280;
-            margin-top: 0.25rem;
-        }
-        
-        .form-actions {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
-        }
-        
-        .form-actions .btn {
-            flex: 1;
-        }
-        
-        /* Notification */
-        .notification {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            z-index: 1000;
-            background: white;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            border: 1px solid #e5e7eb;
-            padding: 1rem;
-            max-width: 24rem;
-            transform: translateX(100%);
-            transition: transform 0.3s ease;
-        }
-        
-        .notification.show {
-            transform: translateX(0);
-        }
-        
-        .notification-content {
-            display: flex;
-            align-items: center;
-        }
-        
-        .notification-icon {
-            width: 1.5rem;
-            height: 1.5rem;
-            margin-right: 0.75rem;
-        }
-        
-        .notification-message {
-            flex: 1;
-            font-size: 0.875rem;
-            font-weight: 500;
-        }
-        
-        .notification-close {
-            background: none;
-            border: none;
-            color: #6b7280;
-            cursor: pointer;
-            padding: 0.25rem;
-            margin-left: 0.5rem;
-        }
-        
-        /* Empty state */
         .empty-state {
             text-align: center;
-            padding: 3rem 1rem;
-            color: #6b7280;
+            padding: var(--space-12) var(--space-4);
+            color: var(--gray-500);
         }
         
-        .empty-state-icon {
-            width: 3rem;
-            height: 3rem;
-            margin: 0 auto 1rem;
-            color: #d1d5db;
+        .empty-state h3 {
+            color: var(--gray-700);
+            margin-bottom: var(--space-4);
+            font-family: var(--font-display);
         }
-        
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .main-content {
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
                 grid-template-columns: 1fr;
+                gap: var(--space-6);
+            }
+            
+            .stats-section {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: var(--space-4);
             }
         }
         
         @media (max-width: 768px) {
-            .header-content,
-            .main-content {
-                padding: 1rem;
+            .admin-header-content {
+                flex-direction: column;
+                text-align: center;
             }
             
-            .header-actions {
-                flex-direction: column;
-                gap: 0.5rem;
+            .admin-title {
+                font-size: 2rem;
             }
-        }
-        
-        /* Utility classes */
-        .hidden { display: none !important; }
-        .text-center { text-align: center; }
-        
-        /* Font Awesome spacing */
-        .fas, .far, .fab {
-            margin-right: 8px;
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-4);
+            }
+            
+            .cars-table {
+                font-size: 0.8rem;
+            }
+            
+            .cars-table th,
+            .cars-table td {
+                padding: var(--space-2);
+            }
         }
     </style>
 </head>
+
 <body>
     <!-- Header -->
     <header class="header">
         <div class="header-content">
-            <h1>
-                <i class="fas fa-tachometer-alt" style="margin-right: 8px;"></i>
-                Admin Dashboard
-            </h1>
-            <div class="header-actions">
-                <a href="/" class="btn">
-                    <i class="fas fa-arrow-left" style="margin-right: 6px;"></i>
-                    Back to Site
-                </a>
-                <a href="/api/auth/logout" class="btn btn-danger">
-                    <i class="fas fa-sign-out-alt" style="margin-right: 6px;"></i>
-                    Logout
-                </a>
+            <a href="/" class="logo">
+                <i class="fas fa-car"></i>
+                Drivelane
+            </a>
+            
+            <nav>
+                <ul class="nav">
+                    <li><a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/car.html" class="nav-link"><i class="fas fa-car"></i> Cars</a></li>
+                    <li><a href="/favorites.html" class="nav-link"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="/contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-section">
+                <div id="auth-area">
+                    <!-- Auth UI will be dynamically created by main.js -->
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Cars Management Panel -->
-        <div class="panel">
-            <div class="panel-header">
-                <h2>Cars Management</h2>
-                <button id="newCar" class="btn btn-primary">+ Add New Car</button>
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="admin-header-content">
+            <div>
+                <h1 class="admin-title">Admin Dashboard</h1>
+                <p class="admin-subtitle">Manage your car inventory and monitor system activity</p>
             </div>
-            <div class="panel-body">
-                <div class="search-section">
-                    <input id="q" type="text" placeholder="Search cars by name..." class="search-input">
+            <div class="admin-actions">
+                <button class="admin-btn admin-btn-primary" onclick="showAddCarForm()">
+                    <i class="fas fa-plus"></i>
+                    Add New Car
+                </button>
+                <a href="/" class="admin-btn admin-btn-secondary">
+                    <i class="fas fa-external-link-alt"></i>
+                    View Site
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-grid">
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stats-card">
+                <div class="stat-header">
+                    <div class="stat-icon cars">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Cars</h3>
+                        <div class="stat-number" id="total-cars">0</div>
+                        <div class="stat-description">Available in inventory</div>
+                    </div>
                 </div>
-                
-                <div class="table-container">
-                    <table id="carsTable" class="table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Car</th>
-                                <th>Price</th>
-                                <th>Images</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Cars will be populated here -->
-                        </tbody>
-                    </table>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stat-header">
+                    <div class="stat-icon users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Active Users</h3>
+                        <div class="stat-number" id="total-users">0</div>
+                        <div class="stat-description">Registered users</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stat-header">
+                    <div class="stat-icon favorites">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Favorites</h3>
+                        <div class="stat-number" id="total-favorites">0</div>
+                        <div class="stat-description">Cars saved as favorites</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stat-header">
+                    <div class="stat-icon contacts">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Contact Messages</h3>
+                        <div class="stat-number" id="total-contacts">0</div>
+                        <div class="stat-description">Pending inquiries</div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Car Form Panel -->
-        <div class="panel">
-            <div class="panel-header">
-                <h2 id="formTitle">Add New Car</h2>
-            </div>
-            <div class="panel-body">
-                <form id="carForm">
-                    <input type="hidden" name="id" />
-                    
-                    <div class="form-group">
-                        <label class="form-label">Car Name *</label>
-                        <input required name="name" type="text" class="form-input" placeholder="Enter car name">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Price (INR) *</label>
-                        <input required name="price" type="number" min="0" class="form-input" placeholder="Enter price">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Description</label>
-                        <textarea name="description" class="form-textarea" placeholder="Enter car description"></textarea>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Features (JSON)</label>
-                        <input name="features" type="text" class="form-input" placeholder='["Sunroof","ABS","GPS"]'>
-                        <p class="form-help">Enter as JSON array</p>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Seller Name</label>
-                        <input name="seller_name" type="text" class="form-input" placeholder="Enter seller name">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Seller Contact</label>
-                        <input name="seller_contact" type="text" class="form-input" placeholder="Enter contact info">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Existing Images (JSON)</label>
-                        <input name="image_refs" type="text" class="form-input" placeholder='["image1.jpg","image2.jpg"]'>
-                        <p class="form-help">Current image references</p>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Upload New Images</label>
-                        <input name="images" type="file" multiple accept="image/*" class="form-input">
-                    </div>
-                    
-                    <div class="form-actions">
-                        <button type="button" id="resetForm" class="btn">Reset</button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save"></i>
-                            Save Car
+        <!-- Main Panel -->
+        <div class="main-panel">
+            <!-- Cars Management -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <i class="fas fa-car"></i>
+                        Car Inventory
+                    </h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-secondary" onclick="refreshCarsList()">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+                        </button>
+                        <button class="btn btn-primary" onclick="showAddCarForm()">
+                            <i class="fas fa-plus"></i>
+                            Add Car
                         </button>
                     </div>
-                </form>
+                </div>
+                <div class="panel-body">
+                    <div id="cars-loading" class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading cars...</p>
+                    </div>
+                    
+                    <div id="cars-empty" class="empty-state" style="display: none;">
+                        <h3>No Cars Available</h3>
+                        <p>Start by adding your first car to the inventory.</p>
+                    </div>
+                    
+                    <div id="cars-table-container" style="display: none;">
+                        <table class="cars-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Car Details</th>
+                                    <th>Price</th>
+                                    <th>Year</th>
+                                    <th>Mileage</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cars-table-body">
+                                <!-- Cars will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add/Edit Car Form -->
+            <div class="panel" id="car-form-panel" style="display: none;">
+                <div class="panel-header">
+                    <h2 class="panel-title" id="form-title">
+                        <i class="fas fa-plus"></i>
+                        Add New Car
+                    </h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-secondary" onclick="hideCarForm()">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <form id="car-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Make *</label>
+                                <input type="text" id="car-make" name="make" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Model *</label>
+                                <input type="text" id="car-model" name="model" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Year *</label>
+                                <input type="number" id="car-year" name="year" class="form-input" min="1990" max="2025" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Price *</label>
+                                <input type="number" id="car-price" name="price" class="form-input" min="0" step="100" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Mileage (km) *</label>
+                                <input type="number" id="car-mileage" name="mileage" class="form-input" min="0" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Fuel Type *</label>
+                                <select id="car-fuel" name="fuel" class="form-select" required>
+                                    <option value="">Select fuel type</option>
+                                    <option value="petrol">Petrol</option>
+                                    <option value="diesel">Diesel</option>
+                                    <option value="hybrid">Hybrid</option>
+                                    <option value="electric">Electric</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Transmission *</label>
+                                <select id="car-transmission" name="transmission" class="form-select" required>
+                                    <option value="">Select transmission</option>
+                                    <option value="manual">Manual</option>
+                                    <option value="automatic">Automatic</option>
+                                    <option value="cvt">CVT</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Color</label>
+                                <input type="text" id="car-color" name="color" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Image URL</label>
+                                <input type="url" id="car-image" name="image" class="form-input" placeholder="https://example.com/car-image.jpg">
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label class="form-label">Description</label>
+                                <textarea id="car-description" name="description" class="form-textarea" rows="4" placeholder="Enter car description..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-6); display: flex; gap: var(--space-3); justify-content: flex-end;">
+                            <button type="button" class="btn btn-secondary" onclick="hideCarForm()">
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submit-car-btn">
+                                <i class="fas fa-save"></i>
+                                Save Car
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Notification -->
-    <div id="notification" class="notification">
-        <div class="notification-content">
-            <div id="notificationIcon" class="notification-icon"></div>
-            <div class="notification-message" id="notificationMessage"></div>
-            <button onclick="hideNotification()" class="notification-close">
-                <i class="fas fa-times"></i>
-            </button>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Drivelane</h3>
+                <p>Your trusted partner in finding the perfect used car. We combine quality, transparency, and excellent service to make car buying a delightful experience.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/car.html"><i class="fas fa-car"></i> Browse Cars</a></li>
+                    <li><a href="/favorites.html"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="/contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-search"></i> Car Search</a></li>
+                    <li><a href="#"><i class="fas fa-clipboard-check"></i> Vehicle Inspection</a></li>
+                    <li><a href="#"><i class="fas fa-file-contract"></i> Financing</a></li>
+                    <li><a href="#"><i class="fas fa-tools"></i> After-Sales Service</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
+                    <li><a href="mailto:info@drivelane.com"><i class="fas fa-envelope"></i> info@drivelane.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Main St, City, State</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="year">2025</span> Drivelane. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
 
+    <!-- Load existing JavaScript -->
+    <script type="module">
+      import { api } from '/main.js';
+      
+      function updateYear() {
+        const y = document.getElementById('year');
+        if (y) y.textContent = new Date().getFullYear();
+      }
+
+      async function setupAuth() {
+        const area = document.getElementById('auth-area');
+        if (!area) return;
+        const me = await api('/api/auth/me');
+        area.innerHTML = '';
+        if (me && me.user) {
+          const span = document.createElement('span');
+          span.className = 'nav-user';
+          span.innerHTML = `<img class="avatar" src="${me.user.profile_pic || '/avatar.png'}" alt="avatar"> <strong>${me.user.name || me.user.email}</strong>`;
+          const fav = document.createElement('a'); fav.href = '/favorites.html'; fav.className = 'btn'; fav.textContent = 'Favorites';
+          const admin = document.createElement('a'); if (me.user.is_admin === 1) { admin.href = '/admin.html'; admin.className = 'btn'; admin.textContent = 'Admin'; }
+          const logout = document.createElement('a'); logout.href = '/api/auth/logout'; logout.className = 'btn'; logout.textContent = 'Logout';
+          area.append(span, fav, ...(me.user.is_admin === 1 ? [admin] : []), logout);
+        } else {
+          const disclaimer = 'Your data is never used or spammed.';
+          const wrapper = document.createElement('div');
+          wrapper.style.display = 'flex';
+          wrapper.style.flexDirection = 'column';
+          wrapper.style.alignItems = 'flex-end';
+          const login = document.createElement('a'); login.href = '/api/auth/login'; login.className = 'btn primary'; login.textContent = 'Login with Google'; login.title = disclaimer;
+          const note = document.createElement('small'); note.className = 'muted'; note.textContent = disclaimer;
+          wrapper.append(login, note);
+          area.appendChild(wrapper);
+        }
+      }
+
+      // Initialize when DOM is ready
+      document.addEventListener('DOMContentLoaded', function() {
+        updateYear();
+        setupAuth();
+        
+        // Mark current page as active
+        const currentPage = window.location.pathname;
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === currentPage || (currentPage === '/' && link.getAttribute('href') === '/')) {
+            link.classList.add('active');
+          }
+        });
+      });
+    </script>
     <script>
-        // Font Awesome fallback system
-        function initIconFallback() {
-            setTimeout(() => {
-                const testIcon = document.querySelector('.fas.fa-tachometer-alt, .fas.fa-arrow-left');
-                if (testIcon) {
-                    const beforeStyles = window.getComputedStyle(testIcon, '::before');
-                    const content = beforeStyles.content;
-                    
-                    // If Font Awesome didn't load properly, apply fallback
-                    if (!content || content === 'none' || content === '""') {
-                        console.log('Font Awesome failed to load, applying emoji fallback');
-                        const icons = document.querySelectorAll('[class*="fa-"]');
-                        icons.forEach(icon => {
-                            icon.classList.add('fa-fallback');
-                        });
-                    } else {
-                        console.log('Font Awesome loaded successfully');
-                    }
-                }
-            }, 1000);
-        }
-        
-        // Initialize icon fallback on page load
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initIconFallback);
-        } else {
-            initIconFallback();
-        }
-        
-        // Admin functionality
-        class AdminManager {
-            constructor() {
-                this.cars = [];
-                this.init();
-            }
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // No need to mark nav as active since admin is not in main nav
+        });
 
-            async init() {
-                await this.loadCars();
-                this.attachEventListeners();
-            }
-
-            async loadCars() {
-                try {
-                    const response = await fetch('/api/admin/cars');
-                    const data = await response.json();
-                    
-                    if (data.error) {
-                        this.showNotification(data.error, 'error');
-                        return;
-                    }
-                    
-                    this.cars = data.cars || [];
-                    this.renderCarsTable();
-                } catch (error) {
-                    console.error('Failed to load cars:', error);
-                    this.showNotification('Failed to load cars', 'error');
-                }
-            }
-
-            renderCarsTable() {
-                const tbody = document.querySelector('#carsTable tbody');
-                if (!tbody) return;
-
-                tbody.innerHTML = '';
-
-                if (this.cars.length === 0) {
-                    tbody.innerHTML = `
-                        <tr>
-                            <td colspan="5" class="empty-state">
-                                <div class="empty-state-icon">📄</div>
-                                <p>No cars found</p>
-                            </td>
-                        </tr>
-                    `;
-                    return;
-                }
-
-                this.cars.forEach(car => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>#${car.id}</td>
-                        <td>
-                            <div style="font-weight: 600;">${car.name}</div>
-                            <div style="font-size: 0.75rem; color: #6b7280;">${car.description ? car.description.substring(0, 50) + '...' : 'No description'}</div>
-                        </td>
-                        <td>₹${Number(car.price).toLocaleString('en-IN')}</td>
-                        <td>
-                            <span style="background: #dbeafe; color: #1e40af; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem;">
-                                ${(car.image_refs || []).length} images
-                            </span>
-                        </td>
-                        <td class="actions">
-                            <button data-edit="${car.id}" class="btn btn-primary btn-sm">
-                                <i class="fas fa-edit" style="margin-right: 4px;"></i>
-                                Edit
-                            </button>
-                            <button data-delete="${car.id}" class="btn btn-danger btn-sm">
-                                <i class="fas fa-trash" style="margin-right: 4px;"></i>
-                                Delete
-                            </button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
-
-            attachEventListeners() {
-                // Table actions
-                const table = document.querySelector('#carsTable');
-                if (table) {
-                    table.addEventListener('click', this.handleTableClick.bind(this));
-                }
-
-                // Form actions
-                const newCarBtn = document.querySelector('#newCar');
-                if (newCarBtn) {
-                    newCarBtn.addEventListener('click', () => this.fillForm(null));
-                }
-
-                const resetBtn = document.querySelector('#resetForm');
-                if (resetBtn) {
-                    resetBtn.addEventListener('click', () => this.fillForm(null));
-                }
-
-                const carForm = document.querySelector('#carForm');
-                if (carForm) {
-                    carForm.addEventListener('submit', this.handleFormSubmit.bind(this));
-                }
-
-                // Search
-                const searchInput = document.querySelector('#q');
-                if (searchInput) {
-                    searchInput.addEventListener('input', this.handleSearch.bind(this));
-                }
-            }
-
-            async handleTableClick(e) {
-                const button = e.target.closest('button');
-                if (!button) return;
-
-                const editId = button.getAttribute('data-edit');
-                const deleteId = button.getAttribute('data-delete');
-
-                if (editId) {
-                    const car = this.cars.find(c => String(c.id) === String(editId));
-                    if (car) {
-                        this.fillForm(car);
-                        document.querySelector('#carForm').scrollIntoView({ behavior: 'smooth' });
-                    }
-                } else if (deleteId) {
-                    if (!confirm('Are you sure you want to delete this car? This action cannot be undone.')) {
-                        return;
-                    }
-
-                    try {
-                        const response = await fetch(`/api/admin/cars?id=${deleteId}`, { method: 'DELETE' });
-                        const result = await response.json();
-                        
-                        if (result.success) {
-                            await this.loadCars();
-                            this.fillForm(null);
-                            this.showNotification('Car deleted successfully', 'success');
-                        } else {
-                            this.showNotification(result.error || 'Failed to delete car', 'error');
-                        }
-                    } catch (error) {
-                        console.error('Delete error:', error);
-                        this.showNotification('Failed to delete car', 'error');
-                    }
-                }
-            }
-
-            async handleFormSubmit(e) {
-                e.preventDefault();
-
-                const form = e.currentTarget;
-                const formData = new FormData(form);
-
-                try {
-                    const response = await fetch('/api/admin/cars', { method: 'POST', body: formData });
-                    const result = await response.json();
-
-                    if (result.error) {
-                        this.showNotification(result.error, 'error');
-                        return;
-                    }
-
-                    this.fillForm(result.car);
-                    await this.loadCars();
-                    this.showNotification('Car saved successfully', 'success');
-                } catch (error) {
-                    console.error('Save error:', error);
-                    this.showNotification('Failed to save car', 'error');
-                }
-            }
-
-            handleSearch(e) {
-                const query = e.target.value.toLowerCase().trim();
-
-                const rows = document.querySelectorAll('#carsTable tbody tr');
-                rows.forEach(row => {
-                    const nameCell = row.children[1];
-                    if (nameCell) {
-                        const text = nameCell.textContent.toLowerCase();
-                        row.style.display = text.includes(query) ? '' : 'none';
-                    }
-                });
-            }
-
-            fillForm(car) {
-                const form = document.querySelector('#carForm');
-                const title = document.querySelector('#formTitle');
-                
-                if (!form || !title) return;
-
-                form.id.value = car?.id || '';
-                form.name.value = car?.name || '';
-                form.price.value = car?.price || '';
-                form.description.value = car?.description || '';
-                form.features.value = car?.features ? JSON.stringify(car.features) : '';
-                form.seller_name.value = car?.seller_name || '';
-                form.seller_contact.value = car?.seller_contact || '';
-                form.image_refs.value = car?.image_refs ? JSON.stringify(car.image_refs) : '';
-                form.images.value = '';
-
-                title.textContent = car?.id ? `Edit Car #${car.id}` : 'Add New Car';
-            }
-
-            showNotification(message, type = 'success') {
-                const notification = document.querySelector('#notification');
-                const messageEl = document.querySelector('#notificationMessage');
-                const iconEl = document.querySelector('#notificationIcon');
-                
-                if (!notification || !messageEl || !iconEl) return;
-
-                messageEl.textContent = message;
-
-                if (type === 'success') {
-                    iconEl.innerHTML = '<i class="fas fa-check-circle" style="color: #059669; font-size: 20px;"></i>';
-                    iconEl.style.color = '#059669';
-                } else if (type === 'error') {
-                    iconEl.innerHTML = '<i class="fas fa-times-circle" style="color: #dc2626; font-size: 20px;"></i>';
-                    iconEl.style.color = '#dc2626';
-                }
-
-                notification.classList.add('show');
-
-                if (this.notificationTimeout) {
-                    clearTimeout(this.notificationTimeout);
-                }
-                this.notificationTimeout = setTimeout(() => {
-                    this.hideNotification();
-                }, 5000);
-            }
-
-            hideNotification() {
-                const notification = document.querySelector('#notification');
-                if (notification) {
-                    notification.classList.remove('show');
-                }
-            }
+        // Toggle dropdown menu
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdown-menu');
+            dropdown.classList.toggle('show');
         }
 
-        // Global hide function
-        window.hideNotification = function() {
-            const notification = document.querySelector('#notification');
-            if (notification) {
-                notification.classList.remove('show');
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('user-dropdown');
+            if (!dropdown.contains(event.target)) {
+                document.getElementById('dropdown-menu').classList.remove('show');
             }
-        };
+        });
 
-        // Initialize
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => new AdminManager());
-        } else {
-            new AdminManager();
+        // Show add car form
+        function showAddCarForm() {
+            const panel = document.getElementById('car-form-panel');
+            const title = document.getElementById('form-title');
+            const form = document.getElementById('car-form');
+            
+            title.innerHTML = '<i class="fas fa-plus"></i> Add New Car';
+            form.reset();
+            panel.style.display = 'block';
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Hide car form
+        function hideCarForm() {
+            const panel = document.getElementById('car-form-panel');
+            panel.style.display = 'none';
+        }
+
+        // Refresh cars list
+        function refreshCarsList() {
+            if (window.loadCars) {
+                window.loadCars();
+            } else {
+                location.reload();
+            }
         }
     </script>
 </body>

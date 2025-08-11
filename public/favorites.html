@@ -8,1029 +8,588 @@
     <!-- Font Awesome with fallback -->
     <link rel="stylesheet" href="/fontawesome.css" id="fa-css">
     <link rel="stylesheet" href="/icons.css">
-    <link rel="stylesheet" href="/premium-styles.css">
+    <link rel="stylesheet" href="/global-styles.css">
     
     <style>
-        /* Reset and base styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: var(--font-primary);
-            line-height: 1.6;
-            color: var(--gray-700);
-            background-color: var(--gray-50);
-        }
-        
-        /* Navigation */
-        .nav {
-            background: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        
-        .nav-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1rem;
+        /* Favorites specific styles */
+        .favorites-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 4rem;
+            margin-bottom: var(--space-8);
+            flex-wrap: wrap;
+            gap: var(--space-4);
         }
         
-        .nav-logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
+        .favorites-title {
             font-family: var(--font-display);
-            text-decoration: none;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: var(--gray-600);
-            font-weight: 500;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            padding: 0.75rem 1rem;
-            border-radius: 0.5rem;
-            height: 40px;
-            font-size: 0.95rem;
-        }
-        
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--primary-color);
-            background: var(--primary-ultra-light);
-        }
-        
-        /* Auth button and dropdown */
-        .auth-button {
-            padding: 0.5rem 1rem;
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
-            color: white;
-            text-decoration: none;
-            border-radius: 0.5rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            height: 40px;
-            font-size: 0.875rem;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
-        }
-        
-        .auth-button:hover {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
-            transform: translateY(-1px);
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
-        }
-
-        /* Font Awesome icon spacing */
-        .fas, .far, .fab {
-            margin-right: 8px;
-        }
-
-        /* Profile Dropdown Styles */
-        .profile-dropdown-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        .profile-btn {
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 0.75rem 1rem;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: background-color 0.2s ease;
-        }
-
-        .profile-btn:hover {
-            background: #5855eb;
-        }
-
-        .profile-btn .arrow {
-            font-size: 0.75rem;
-            transition: transform 0.2s ease;
-        }
-
-        .profile-btn.active .arrow {
-            transform: rotate(180deg);
-        }
-
-        .profile-dropdown {
-            position: absolute;
-            top: calc(100% + 0.5rem);
-            right: 0;
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 0.75rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            min-width: 200px;
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.2s ease;
-        }
-
-        .profile-dropdown.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .dropdown-arrow {
-            position: absolute;
-            top: -6px;
-            right: 16px;
-            width: 12px;
-            height: 12px;
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-bottom: none;
-            border-right: none;
-            transform: rotate(45deg);
-        }
-
-        .dropdown-link {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.875rem 1rem;
-            color: #374151;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: background-color 0.15s ease;
-            border: none;
-            background: none;
-            width: 100%;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .dropdown-link:hover {
-            background: #f9fafb;
-            color: var(--primary-color);
-        }
-
-        .dropdown-link i {
-            width: 16px;
-            text-align: center;
-            color: #6b7280;
-        }
-
-        .dropdown-link:hover i {
-            color: var(--primary-color);
-        }
-
-        .dropdown-divider {
-            height: 1px;
-            background: #e5e7eb;
-            margin: 0.5rem 0;
-        }
-
-        .logout-btn {
-            color: #dc2626 !important;
-        }
-
-        .logout-btn:hover {
-            background: #fef2f2 !important;
-            color: #dc2626 !important;
-        }
-
-        .logout-btn i {
-            color: #dc2626 !important;
-        }
-
-        /* Contact Dropdown Styles */
-        .contact-dropdown-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        .contact-btn {
-            background: none;
-            color: white;
-            border: none;
-            padding: 0.75rem 1rem;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            text-decoration: none;
-        }
-
-        .contact-btn:hover {
-            color: var(--primary-color);
-            background: var(--primary-ultra-light);
-        }
-
-        .contact-btn .arrow {
-            font-size: 0.75rem;
-            transition: transform 0.2s ease;
-        }
-
-        .contact-btn.active .arrow {
-            transform: rotate(180deg);
-        }
-
-        .contact-dropdown {
-            position: absolute;
-            top: calc(100% + 0.5rem);
-            right: 0;
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 0.75rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            min-width: 220px;
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.2s ease;
-        }
-
-        .contact-dropdown.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .dropdown-item {
-            display: block;
-            padding: 0.75rem 1rem;
-            text-decoration: none;
-            color: #374151;
-            font-weight: 500;
-            transition: background 0.2s;
-            border: none;
-            background: none;
-            width: 100%;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .dropdown-item:hover {
-            background: var(--primary-ultra-light);
-            color: var(--primary-color);
-        }
-
-        .dropdown-item.admin {
-            color: var(--primary-color);
-        }
-
-        .dropdown-item.admin:hover {
-            background: #f3f4f6;
-            color: #5b21b6;
-        }
-
-        .dropdown-item.logout {
-            color: #dc2626;
-            border-top: 1px solid #e5e7eb;
-            margin-top: 0.5rem;
-            padding-top: 0.75rem;
-        }
-
-        .dropdown-item.logout:hover {
-            background: #fef2f2;
-            color: #b91c1c;
-        }
-        
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
-        
-        /* Page header */
-        .page-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-        
-        .page-title {
             font-size: 2.5rem;
-            font-weight: bold;
-            color: #1e293b;
-            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
         }
         
-        .page-subtitle {
-            color: #64748b;
-            font-size: 1.125rem;
+        .favorites-count {
+            background: var(--primary-100);
+            color: var(--primary-700);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-xl);
+            font-size: 1rem;
+            font-weight: 600;
         }
         
-        /* Cars grid */
-        .cars-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+        .favorites-actions {
+            display: flex;
+            gap: var(--space-3);
         }
         
-        .car-card {
-            background: white;
-            border-radius: 1.25rem;
-            overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: all 0.3s ease;
+        .clear-all-btn {
+            padding: var(--space-3) var(--space-6);
+            background: var(--error-50);
+            color: var(--error-600);
+            border: 2px solid var(--error-200);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
             cursor: pointer;
-            position: relative;
-            border: 1px solid var(--gray-200);
         }
         
-        .car-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        .clear-all-btn:hover {
+            background: var(--error-100);
+            border-color: var(--error-300);
+        }
+        
+        .view-all-btn {
+            padding: var(--space-3) var(--space-6);
+            background: var(--primary-50);
+            color: var(--primary-600);
+            border: 2px solid var(--primary-200);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .view-all-btn:hover {
+            background: var(--primary-100);
+            border-color: var(--primary-300);
+        }
+
+        /* Cars Grid */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-8);
+        }
+        
+        .favorite-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            border: 1px solid var(--gray-200);
+            position: relative;
+        }
+        
+        .favorite-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .car-image-container {
+            position: relative;
+            overflow: hidden;
         }
         
         .car-image {
-            position: relative;
-            height: 200px;
-            overflow: hidden;
-        }
-        
-        .car-image img {
             width: 100%;
-            height: 100%;
+            height: 240px;
             object-fit: cover;
+            background: var(--gray-100);
+            transition: var(--transition-normal);
         }
         
-        .car-content {
-            padding: 1.5rem;
+        .favorite-card:hover .car-image {
+            transform: scale(1.05);
         }
         
-        .car-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: var(--gray-900);
-            margin-bottom: 0.75rem;
-            font-family: var(--font-display);
-        }
-        
-        .car-price {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-        
-        .car-description {
-            color: #64748b;
-            font-size: 0.875rem;
-            margin-bottom: 1rem;
-            line-height: 1.5;
-        }
-        
-        .car-features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .feature-tag {
-            background: #e2e8f0;
-            color: #475569;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.25rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-        
-        .car-actions {
-            display: flex;
-            gap: 0.5rem;
-        }
-        
-        .btn-small {
-            padding: 0.5rem 1rem;
-            border-radius: 0.375rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            text-decoration: none;
-            text-align: center;
-            cursor: pointer;
+        .remove-favorite {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            width: 40px;
+            height: 40px;
+            background: var(--error-500);
+            color: white;
             border: none;
-            transition: all 0.2s;
-            flex: 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-md);
         }
         
-        .btn-primary {
-            background: #dc2626;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #b91c1c;
-        }
-        
-        .btn-outline {
-            background: white;
-            color: #dc2626;
-            border: 1px solid #dc2626;
-        }
-        
-        .btn-outline:hover {
-            background: #dc2626;
-            color: white;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 0.375rem;
-            font-weight: 500;
-            transition: background 0.2s;
-        }
-        
-        .btn:hover {
-            background: #1d4ed8;
+        .remove-favorite:hover {
+            background: var(--error-600);
+            transform: scale(1.1);
         }
         
         .favorite-badge {
             position: absolute;
-            top: 0.75rem;
-            right: 0.75rem;
-            background: rgba(220, 38, 38, 0.9);
+            top: var(--space-4);
+            left: var(--space-4);
+            background: var(--primary-600);
             color: white;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.25rem;
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-lg);
             font-size: 0.75rem;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
         }
         
-        /* Empty states */
-        .empty-state {
+        .car-content {
+            padding: var(--space-6);
+        }
+        
+        .car-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+            line-height: 1.3;
+        }
+        
+        .car-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-600);
+            margin-bottom: var(--space-4);
+        }
+        
+        .car-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+        
+        .car-spec {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        
+        .car-spec i {
+            color: var(--primary-500);
+            width: 16px;
             text-align: center;
-            padding: 4rem 2rem;
+        }
+        
+        .car-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+        
+        .car-btn {
+            flex: 1;
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            font-size: 0.9rem;
+        }
+        
+        .car-btn-primary {
+            background: var(--primary-600);
+            color: white;
+            border: none;
+        }
+        
+        .car-btn-primary:hover {
+            background: var(--primary-700);
+        }
+        
+        .car-btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+        
+        .car-btn-secondary:hover {
+            background: var(--gray-200);
+        }
+
+        /* Empty State */
+        .empty-favorites {
+            text-align: center;
+            padding: var(--space-20) var(--space-4);
             background: white;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: var(--radius-2xl);
+            border: 1px solid var(--gray-200);
         }
         
         .empty-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            opacity: 0.6;
+            width: 120px;
+            height: 120px;
+            background: var(--gray-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+            color: var(--gray-400);
+            font-size: 3rem;
         }
         
         .empty-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #1e293b;
-            margin-bottom: 0.5rem;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-700);
+            margin-bottom: var(--space-4);
         }
         
         .empty-description {
-            color: #64748b;
-            margin-bottom: 2rem;
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: var(--space-8);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
         }
         
-        /* Loading */
-        .loading {
+        .browse-cars-btn {
+            padding: var(--space-4) var(--space-8);
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--secondary-600) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-xl);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-normal);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .browse-cars-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Loading State */
+        .loading-favorites {
             text-align: center;
-            padding: 4rem 2rem;
-            color: #64748b;
+            padding: var(--space-20) var(--space-4);
         }
-        
-        /* Mobile responsiveness */
+
+        /* Success Message */
+        .success-message {
+            background: var(--success-50);
+            color: var(--success-700);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            border: 1px solid var(--success-200);
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
+            .favorites-header {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
             }
             
-            .container {
-                padding: 1rem;
-            }
-            
-            .page-title {
+            .favorites-title {
+                justify-content: center;
                 font-size: 2rem;
             }
             
-            .cars-grid {
+            .favorites-actions {
+                justify-content: center;
+            }
+            
+            .favorites-grid {
                 grid-template-columns: 1fr;
             }
             
-            .car-actions {
-                flex-direction: column;
+            .car-specs {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
+
 <body>
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-content">
-            <a href="/" class="nav-logo">Drivelane</a>
-            <div class="nav-links">
-                <a href="/">
-                    <i class="fas fa-home"></i>
-                    Home
-                </a>
-                <a href="/favorites.html" class="active">
-                    <i class="fas fa-heart"></i>
-                    Favorites
-                </a>
-                <!-- Contact Dropdown -->
-                <div class="contact-dropdown-wrapper">
-                    <button 
-                        id="contactButton" 
-                        class="contact-btn"
-                        type="button"
-                    >
-                        <i class="fas fa-phone"></i>
-                        <span>Contact</span>
-                        <i class="fas fa-chevron-down arrow"></i>
-                    </button>
-                    
-                    <div id="contactDropdown" class="contact-dropdown">
-                        <div class="dropdown-arrow"></div>
-                        <a href="mailto:info@drivelane.in" class="dropdown-link">
-                            <i class="fas fa-envelope"></i>
-                            <span>Email Us</span>
-                        </a>
-                        <a href="tel:+1234567890" class="dropdown-link">
-                            <i class="fas fa-phone"></i>
-                            <span>Call Us</span>
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a href="/#contact" class="dropdown-link">
-                            <i class="fas fa-comment"></i>
-                            <span>Contact Form</span>
-                        </a>
-                        <a href="/contact.html" class="dropdown-link">
-                            <i class="fas fa-info-circle"></i>
-                            <span>Contact Page</span>
-                        </a>
-                    </div>
-                </div>
-                <!-- Profile Dropdown -->
-                <div class="profile-dropdown-wrapper">
-                    <button 
-                        id="profileButton" 
-                        class="profile-btn"
-                        type="button"
-                    >
-                        <i class="fas fa-user"></i>
-                        <span>Profile</span>
-                        <i class="fas fa-chevron-down arrow"></i>
-                    </button>
-                    
-                    <div id="profileDropdown" class="profile-dropdown">
-                        <div class="dropdown-arrow"></div>
-                        <a href="/admin.html" class="dropdown-link" id="adminOption">
-                            <i class="fas fa-cog"></i>
-                            <span>Admin Panel</span>
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <button class="dropdown-link logout-btn" onclick="handleLogout()">
-                            <i class="fas fa-sign-out-alt"></i>
-                            <span>Logout</span>
-                        </button>
-                    </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">
+                <i class="fas fa-car"></i>
+                Drivelane
+            </a>
+            
+            <nav>
+                <ul class="nav">
+                    <li><a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/car.html" class="nav-link"><i class="fas fa-car"></i> Cars</a></li>
+                    <li><a href="/favorites.html" class="nav-link active"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="/contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-section">
+                <div id="auth-area">
+                    <!-- Auth UI will be dynamically created by main.js -->
                 </div>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main content -->
-    <div class="container">
-        <div class="page-header">
-            <h1 class="page-title">My Favorites</h1>
-            <p class="page-subtitle">Cars you've saved for later</p>
-        </div>
-
-        <div id="content">
-            <div class="loading">
-                <div>Loading your favorite cars...</div>
-            </div>
-        </div>
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">My Favorites</h1>
+        <p class="page-description">Keep track of cars you're interested in and compare them easily.</p>
     </div>
 
-    <script>
-        // Font Awesome fallback system
-        function initIconFallback() {
-            setTimeout(() => {
-                const testIcon = document.querySelector('.fas.fa-home, .fas.fa-car');
-                if (testIcon) {
-                    const beforeStyles = window.getComputedStyle(testIcon, '::before');
-                    const content = beforeStyles.content;
-                    
-                    // If Font Awesome didn't load properly, apply fallback
-                    if (!content || content === 'none' || content === '""') {
-                        console.log('Font Awesome failed to load, applying emoji fallback');
-                        const icons = document.querySelectorAll('[class*="fa-"]');
-                        icons.forEach(icon => {
-                            icon.classList.add('fa-fallback');
-                        });
-                    } else {
-                        console.log('Font Awesome loaded successfully');
-                    }
-                }
-            }, 1000);
-        }
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Success Message (hidden by default) -->
+        <div id="success-message" class="success-message" style="display: none;">
+            <i class="fas fa-check-circle"></i>
+            <span id="success-text"></span>
+        </div>
+
+        <!-- Favorites Header -->
+        <div class="favorites-header" id="favorites-header" style="display: none;">
+            <div>
+                <h2 class="favorites-title">
+                    <i class="fas fa-heart"></i>
+                    My Favorite Cars
+                    <span class="favorites-count" id="favorites-count">0 cars</span>
+                </h2>
+            </div>
+            
+            <div class="favorites-actions">
+                <a href="/car.html" class="view-all-btn">
+                    <i class="fas fa-search"></i>
+                    Browse More Cars
+                </a>
+                <button class="clear-all-btn" onclick="clearAllFavorites()" id="clear-all-btn">
+                    <i class="fas fa-trash"></i>
+                    Clear All
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-favorites" id="loading-state">
+            <div class="spinner"></div>
+            <p>Loading your favorites...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-favorites" id="empty-state" style="display: none;">
+            <div class="empty-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h2 class="empty-title">No Favorites Yet</h2>
+            <p class="empty-description">
+                You haven't saved any cars to your favorites yet. Browse our collection and click the heart icon on cars you're interested in to save them here.
+            </p>
+            <a href="/car.html" class="browse-cars-btn">
+                <i class="fas fa-search"></i>
+                Browse Cars
+            </a>
+        </div>
+
+        <!-- Favorites Grid -->
+        <div class="favorites-grid" id="favorites-grid">
+            <!-- Favorites will be loaded here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Drivelane</h3>
+                <p>Your trusted partner in finding the perfect used car. We combine quality, transparency, and excellent service to make car buying a delightful experience.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/car.html"><i class="fas fa-car"></i> Browse Cars</a></li>
+                    <li><a href="/favorites.html"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="/contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-search"></i> Car Search</a></li>
+                    <li><a href="#"><i class="fas fa-clipboard-check"></i> Vehicle Inspection</a></li>
+                    <li><a href="#"><i class="fas fa-file-contract"></i> Financing</a></li>
+                    <li><a href="#"><i class="fas fa-tools"></i> After-Sales Service</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 (234) 567-890</a></li>
+                    <li><a href="mailto:info@drivelane.com"><i class="fas fa-envelope"></i> info@drivelane.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Main St, City, State</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</a></li>
+                </ul>
+            </div>
+        </div>
         
-        // Initialize icon fallback on page load
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initIconFallback);
+        <div class="footer-bottom">
+            <p>&copy; <span id="year">2025</span> Drivelane. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <!-- Load existing JavaScript -->
+    <script type="module">
+      import { api } from '/main.js';
+      
+      function updateYear() {
+        const y = document.getElementById('year');
+        if (y) y.textContent = new Date().getFullYear();
+      }
+
+      async function setupAuth() {
+        const area = document.getElementById('auth-area');
+        if (!area) return;
+        const me = await api('/api/auth/me');
+        area.innerHTML = '';
+        if (me && me.user) {
+          const span = document.createElement('span');
+          span.className = 'nav-user';
+          span.innerHTML = `<img class="avatar" src="${me.user.profile_pic || '/avatar.png'}" alt="avatar"> <strong>${me.user.name || me.user.email}</strong>`;
+          const fav = document.createElement('a'); fav.href = '/favorites.html'; fav.className = 'btn'; fav.textContent = 'Favorites';
+          const admin = document.createElement('a'); if (me.user.is_admin === 1) { admin.href = '/admin.html'; admin.className = 'btn'; admin.textContent = 'Admin'; }
+          const logout = document.createElement('a'); logout.href = '/api/auth/logout'; logout.className = 'btn'; logout.textContent = 'Logout';
+          area.append(span, fav, ...(me.user.is_admin === 1 ? [admin] : []), logout);
         } else {
-            initIconFallback();
+          const disclaimer = 'Your data is never used or spammed.';
+          const wrapper = document.createElement('div');
+          wrapper.style.display = 'flex';
+          wrapper.style.flexDirection = 'column';
+          wrapper.style.alignItems = 'flex-end';
+          const login = document.createElement('a'); login.href = '/api/auth/login'; login.className = 'btn primary'; login.textContent = 'Login with Google'; login.title = disclaimer;
+          const note = document.createElement('small'); note.className = 'muted'; note.textContent = disclaimer;
+          wrapper.append(login, note);
+          area.appendChild(wrapper);
         }
+      }
+
+      // Initialize when DOM is ready
+      document.addEventListener('DOMContentLoaded', function() {
+        updateYear();
+        setupAuth();
         
-        class FavoritesApp {
-            constructor() {
-                this.user = null;
-                this.favorites = [];
-                this.init();
-            }
-
-            async init() {
-                await this.checkAuth();
-                if (this.user) {
-                    await this.loadFavorites();
-                } else {
-                    this.showAuthRequired();
+        // Mark current page as active
+        const currentPage = window.location.pathname;
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === currentPage || (currentPage === '/' && link.getAttribute('href') === '/')) {
+            link.classList.add('active');
+          }
+        });
+      });
+    </script>
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mark current page as active
+            const currentPage = window.location.pathname;
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
                 }
-            }
-
-            async checkAuth() {
-                try {
-                    const response = await fetch('/api/auth/me');
-                    const data = await response.json();
-                    const authButton = document.getElementById('authButton');
-                    const adminLink = document.getElementById('adminLink');
-                    
-                    if (data.user) {
-                        this.user = data.user;
-                        authButton.innerHTML = `Hi, ${data.user.name || 'User'} <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>`;
-                        authButton.onclick = () => toggleDropdown();
-                        
-                        // Show admin link only for admin users
-                        if (adminLink && data.user.isAdmin) {
-                            adminLink.style.display = 'block';
-                        } else if (adminLink) {
-                            adminLink.style.display = 'none';
-                        }
-                    } else {
-                        authButton.textContent = 'Sign In';
-                        authButton.onclick = () => window.location.href = '/api/auth/login';
-                        
-                        if (adminLink) {
-                            adminLink.style.display = 'none';
-                        }
-                    }
-                } catch (error) {
-                    console.error('Auth check failed:', error);
-                }
-            }
-
-            async loadFavorites() {
-                try {
-                    const response = await fetch('/api/favorites');
-                    const data = await response.json();
-                    
-                    if (data.success) {
-                        this.favorites = data.favorites || [];
-                        this.renderFavorites();
-                    } else {
-                        this.showError('Failed to load favorites');
-                    }
-                } catch (error) {
-                    console.error('Failed to load favorites:', error);
-                    this.showError('Failed to load favorites');
-                }
-            }
-
-            renderFavorites() {
-                const content = document.getElementById('content');
-                if (!content) return;
-
-                if (this.favorites.length === 0) {
-                    content.innerHTML = `
-                        <div class="empty-state">
-                            <div class="empty-icon"><i class="far fa-heart" style="font-size: 4rem;"></i></div>
-                            <h2 class="empty-title">No favorites yet</h2>
-                            <p class="empty-description">Start browsing cars and save the ones you like!</p>
-                            <a href="/" class="btn">Browse Cars</a>
-                        </div>
-                    `;
-                    return;
-                }
-
-                content.innerHTML = `
-                    <div class="cars-grid">
-                        ${this.favorites.map(car => this.renderCarCard(car)).join('')}
-                    </div>
-                `;
-            }
-
-            renderCarCard(car) {
-                const features = car.features || [];
-                return `
-                    <div class="car-card" onclick="window.location.href='/car.html?id=${car.id}'">
-                        <div class="car-image">
-                            ${car.image_refs && car.image_refs.length > 0 ? `
-                                <img src="/api/images/${car.image_refs[0]}" alt="${car.name}"
-                                     onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQgNEgyMFYyMEg0VjRaIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik04IDEwQzguNTUyMjggMTAgOSA5LjU1MjI4IDkgOUM5IDguNDQ3NzIgOC41NTIyOCA4IDggOEM3LjQ0NzcyIDggNyA4LjQ0NzcyIDcgOUM3IDkuNTUyMjggNy40NDc3MiAxMCA4IDEwWiIgZmlsbD0iIzlDQTNBRiIvPgo8cGF0aCBkPSJNNSAxNUwxMCAxMEwxMyAxM0wxNyA5TDIwIDE0VjE4SDRWMTVINU=""IGZpbGw9IiM5Q0EzQUYiLz4KPC9zdmc+'; this.alt='Image not found';">
-                            ` : `
-                                <div style="display: flex; align-items: center; justify-content: center; height: 200px; background: #f3f4f6; color: #9ca3af;">
-                                    <div>No image</div>
-                                </div>
-                            `}
-                            <div class="favorite-badge">♥ Favorite</div>
-                        </div>
-                        <div class="car-content">
-                            <div class="car-title">${car.name}</div>
-                            <div class="car-price">₹${Number(car.price).toLocaleString('en-IN')}</div>
-                            
-                            ${car.description ? `
-                                <p class="car-description">${car.description}</p>
-                            ` : ''}
-                            
-                            ${features.length > 0 ? `
-                                <div class="car-features">
-                                    ${features.slice(0, 3).map(feature => `
-                                        <span class="feature-tag">${feature}</span>
-                                    `).join('')}
-                                    ${features.length > 3 ? `
-                                        <span class="feature-tag">+${features.length - 3} more</span>
-                                    ` : ''}
-                                </div>
-                            ` : ''}
-                            
-                            <div class="car-actions">
-                                <a href="/car.html?id=${car.id}" class="btn-small btn-primary">View Details</a>
-                                <button onclick="event.stopPropagation(); removeFavorite('${car.id}')" class="btn-small btn-outline">
-                                    Remove ♥
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            async removeFavorite(carId) {
-                try {
-                    const response = await fetch('/api/favorites', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ car_id: parseInt(carId) })
-                    });
-                    
-                    const result = await response.json();
-                    
-                    if (result.success) {
-                        this.favorites = this.favorites.filter(car => car.id !== parseInt(carId));
-                        this.renderFavorites();
-                        alert('Removed from favorites!');
-                    } else {
-                        alert('Failed to remove from favorites');
-                    }
-                } catch (error) {
-                    console.error('Failed to remove favorite:', error);
-                    alert('Failed to remove from favorites');
-                }
-            }
-
-            showAuthRequired() {
-                const content = document.getElementById('content');
-                if (content) {
-                    content.innerHTML = `
-                        <div class="empty-state">
-                            <div class="empty-icon"><i class="fas fa-lock" style="font-size: 4rem;"></i></div>
-                            <h2 class="empty-title">Sign in required</h2>
-                            <p class="empty-description">Please sign in to view your favorite cars.</p>
-                            <a href="/api/auth/login" class="btn">Sign In</a>
-                        </div>
-                    `;
-                }
-            }
-
-            showError(message) {
-                const content = document.getElementById('content');
-                if (content) {
-                    content.innerHTML = `
-                        <div class="empty-state">
-                            <div class="empty-icon">
-                                <i class="fas fa-exclamation-triangle" style="font-size: 4rem;"></i>
-                            </div>
-                            <h2 class="empty-title">Error</h2>
-                            <p class="empty-description">${message}</p>
-                            <a href="/" class="btn">Back to Home</a>
-                        </div>
-                    `;
-                }
-            }
-        }
-
-        // Global function for remove favorite
-        window.removeFavorite = function(carId) {
-            if (window.favoritesApp) {
-                window.favoritesApp.removeFavorite(carId);
-            }
-        };
-
-        // Profile Dropdown Functionality
-        class ProfileDropdown {
-            constructor() {
-                this.button = document.getElementById('profileButton');
-                this.dropdown = document.getElementById('profileDropdown');
-                this.isOpen = false;
-                
-                this.init();
-            }
-
-            init() {
-                if (!this.button || !this.dropdown) {
-                    console.error('Profile dropdown elements not found');
-                    return;
-                }
-
-                // Button click handler
-                this.button.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    this.toggle();
-                });
-
-                // Close when clicking outside
-                document.addEventListener('click', (e) => {
-                    if (!this.button.contains(e.target) && !this.dropdown.contains(e.target)) {
-                        this.close();
-                    }
-                });
-
-                // Close on escape key
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && this.isOpen) {
-                        this.close();
-                    }
-                });
-
-                console.log('Profile dropdown initialized successfully');
-            }
-
-            toggle() {
-                if (this.isOpen) {
-                    this.close();
-                } else {
-                    this.open();
-                }
-            }
-
-            open() {
-                this.dropdown.classList.add('show');
-                this.button.classList.add('active');
-                this.isOpen = true;
-                console.log('Dropdown opened');
-            }
-
-            close() {
-                this.dropdown.classList.remove('show');
-                this.button.classList.remove('active');
-                this.isOpen = false;
-                console.log('Dropdown closed');
-            }
-        }
-
-        // Logout function
-        function handleLogout() {
-            console.log('Logout clicked');
-            // Add your logout logic here
-            alert('Logout functionality - implement as needed');
-        }
-
-        // Initialize dropdown when DOM is ready
-        document.addEventListener('DOMContentLoaded', () => {
-            new ProfileDropdown();
-            new ContactDropdown();
+            });
         });
 
-        // Contact Dropdown Functionality
-        class ContactDropdown {
-            constructor() {
-                this.button = document.getElementById('contactButton');
-                this.dropdown = document.getElementById('contactDropdown');
-                this.isOpen = false;
-                
-                this.init();
+        // Toggle dropdown menu
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdown-menu');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('user-dropdown');
+            if (!dropdown.contains(event.target)) {
+                document.getElementById('dropdown-menu').classList.remove('show');
             }
+        });
 
-            init() {
-                if (!this.button || !this.dropdown) {
-                    console.error('Contact dropdown elements not found');
-                    return;
-                }
-
-                // Button click handler
-                this.button.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    this.toggle();
-                });
-
-                // Close when clicking outside
-                document.addEventListener('click', (e) => {
-                    if (!this.button.contains(e.target) && !this.dropdown.contains(e.target)) {
-                        this.close();
-                    }
-                });
-
-                // Close on escape key
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && this.isOpen) {
-                        this.close();
-                    }
-                });
-
-                console.log('Contact dropdown initialized successfully');
-            }
-
-            toggle() {
-                if (this.isOpen) {
-                    this.close();
+        // Clear all favorites function
+        function clearAllFavorites() {
+            if (confirm('Are you sure you want to remove all favorites? This action cannot be undone.')) {
+                // Call the existing clearAllFavorites function if it exists
+                if (window.clearAllFavorites) {
+                    window.clearAllFavorites();
                 } else {
-                    this.open();
+                    // Fallback implementation
+                    localStorage.removeItem('favorites');
+                    showSuccessMessage('All favorites have been cleared');
+                    loadFavorites();
                 }
-            }
-
-            open() {
-                this.dropdown.classList.add('show');
-                this.button.classList.add('active');
-                this.isOpen = true;
-                console.log('Contact dropdown opened');
-            }
-
-            close() {
-                this.dropdown.classList.remove('show');
-                this.button.classList.remove('active');
-                this.isOpen = false;
-                console.log('Contact dropdown closed');
             }
         }
 
-        // Logout function
-        async function logout() {
-            try {
-                const response = await fetch('/api/auth/logout', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' }
-                });
-                
-                if (response.ok) {
-                    // Refresh the page to update the UI
-                    window.location.reload();
-                } else {
-                    alert('Logout failed. Please try again.');
-                }
-            } catch (error) {
-                console.error('Logout error:', error);
-                alert('Logout failed. Please try again.');
-            }
-        }
-
-        // Make functions globally available
-        window.toggleDropdown = toggleDropdown;
-        window.logout = logout;
-
-        // Initialize app
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                window.favoritesApp = new FavoritesApp();
-            });
-        } else {
-            window.favoritesApp = new FavoritesApp();
+        // Show success message
+        function showSuccessMessage(message) {
+            const messageEl = document.getElementById('success-message');
+            const textEl = document.getElementById('success-text');
+            textEl.textContent = message;
+            messageEl.style.display = 'flex';
+            
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 3000);
         }
     </script>
 </body>
