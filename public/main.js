@@ -35,59 +35,192 @@ export function renderCarCard(car) {
   return a;
 }
 
+// Navigation Manager
+function getCurrentPage() {
+  const path = window.location.pathname;
+  if (path === '/' || path === '/index.html') return 'home';
+  if (path.includes('favorites')) return 'favorites';
+  if (path.includes('contact')) return 'contact';
+  if (path.includes('admin')) return 'admin';
+  if (path.includes('car.html')) return 'cars';
+  return 'home';
+}
+
+function setActiveNavigation() {
+  const currentPage = getCurrentPage();
+  
+  // Remove all active classes
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.remove('active');
+  });
+
+  // Add active class to current page
+  const currentNavLink = document.querySelector(`[data-nav="${currentPage}"]`);
+  if (currentNavLink) {
+    currentNavLink.classList.add('active');
+  }
+}
+
+// Setup mobile navigation
+function setupMobileNavigation() {
+  const mobileToggle = document.querySelector('.mobile-nav-toggle');
+  const nav = document.querySelector('.nav-links');
+  
+  if (mobileToggle && nav) {
+    mobileToggle.addEventListener('click', () => {
+      nav.classList.toggle('mobile-active');
+      mobileToggle.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && !mobileToggle.contains(e.target)) {
+        nav.classList.remove('mobile-active');
+        mobileToggle.classList.remove('active');
+      }
+    });
+  }
+}
+
 async function loadCars() {
   const list = document.getElementById('car-list');
   if (!list) return;
+  
+  // Show loading state
+  list.innerHTML = '<div class="loading-container"><span class="loading"></span> Loading cars...</div>';
+  
   const data = await api('/api/cars');
-  if (data.cars) data.cars.forEach(car => list.appendChild(renderCarCard(car)));
+  list.innerHTML = '';
+  
+  if (data.cars && data.cars.length > 0) {
+    data.cars.forEach(car => list.appendChild(renderCarCard(car)));
+  } else {
+    list.innerHTML = '<p class="no-cars">No cars available at the moment.</p>';
+  }
 }
 
 function updateYear() {
-  const y = document.getElementById('year');
-  if (y) y.textContent = new Date().getFullYear();
+  const yearElements = document.querySelectorAll('#year, .year');
+  const currentYear = new Date().getFullYear();
+  yearElements.forEach(el => el.textContent = currentYear);
 }
 
 async function setupAuth() {
-  const area = document.getElementById('auth-area');
-  if (!area) return;
-  const me = await api('/api/auth/me');
-  area.innerHTML = '';
-  if (me && me.user) {
-    const span = document.createElement('span');
-    span.className = 'nav-user';
-    span.innerHTML = `<img class="avatar" src="${me.user.profile_pic || '/avatar.png'}" alt="avatar"> <strong>${me.user.name || me.user.email}</strong>`;
-    const fav = document.createElement('a'); fav.href = '/favorites.html'; fav.className = 'btn'; fav.textContent = 'Favorites';
-  const admin = document.createElement('a'); if (me.user.is_admin === 1) { admin.href = '/admin.html'; admin.className = 'btn'; admin.textContent = 'Admin'; }
-    const logout = document.createElement('a'); logout.href = '/api/auth/logout'; logout.className = 'btn'; logout.textContent = 'Logout';
-  area.append(span, fav, ...(me.user.is_admin === 1 ? [admin] : []), logout);
-  } else {
-  const disclaimer = 'Your data is never used or spammed.';
-  const wrapper = document.createElement('div');
-  wrapper.style.display = 'flex';
-  wrapper.style.flexDirection = 'column';
-  wrapper.style.alignItems = 'flex-end';
-  const login = document.createElement('a'); login.href = '/api/auth/login'; login.className = 'btn primary'; login.textContent = 'Login with Google'; login.title = disclaimer;
-  const note = document.createElement('small'); note.className = 'muted'; note.textContent = disclaimer;
-  wrapper.append(login, note);
-  area.appendChild(wrapper);
+  const authArea = document.getElementById('auth-area');
+  if (!authArea) return;
+  authArea.innerHTML = '';
+
+  try {
+    const res = await api('/api/auth/me');
+    if (res && res.user) {
+      // Logged in: Show profile dropdown
+      const user = res.user;
+      const dropdown = document.createElement('div');
+      dropdown.className = 'profile-dropdown';
+
+      const btn = document.createElement('button');
+      btn.className = 'profile-btn';
+      btn.innerHTML = `<img src="${user.profile_pic || '/avatar.png'}" alt="Profile" class="profile-avatar" onerror="this.src='/avatar.png'">`;
+      
+      const menu = document.createElement('div');
+      menu.className = 'profile-menu';
+
+      const menuItems = [];
+      if (user.is_admin === 1) {
+        menuItems.push({ href: '/admin.html', icon: 'fas fa-cog', text: 'Admin' });
+      }
+      menuItems.push({ href: '/api/auth/logout', icon: 'fas fa-sign-out-alt', text: 'Logout', class: 'logout' });
+
+      menuItems.forEach(item => {
+        const a = document.createElement('a');
+        a.href = item.href;
+        if (item.class) a.className = item.class;
+        a.innerHTML = `<i class="${item.icon}"></i><span>${item.text}</span>`;
+        menu.appendChild(a);
+      });
+
+      dropdown.appendChild(btn);
+      dropdown.appendChild(menu);
+      authArea.appendChild(dropdown);
+
+      // Toggle logic
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('open');
+        }
+      });
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          dropdown.classList.remove('open');
+        }
+      });
+
+    } else {
+      // Not logged in: Show sign-in button
+      const signInBtn = document.createElement('a');
+      signInBtn.href = '/api/auth/login';
+      signInBtn.className = 'auth-signin-btn';
+      signInBtn.innerHTML = '<i class="fab fa-google"></i> Sign In';
+      authArea.appendChild(signInBtn);
+    }
+  } catch (e) {
+    // Error state: Show sign-in button
+    const signInBtn = document.createElement('a');
+    signInBtn.href = '/api/auth/login';
+    signInBtn.className = 'auth-signin-btn';
+    signInBtn.innerHTML = '<i class="fab fa-google"></i> Sign In';
+    authArea.appendChild(signInBtn);
   }
 }
 
 function setupContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
+  
   const status = document.getElementById('contact-status');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    status.textContent = 'Sending...';
+    
+    if (status) {
+      status.textContent = 'Sending...';
+      status.className = 'status info';
+    }
+    
     const data = Object.fromEntries(new FormData(form).entries());
     const res = await api('/api/contact', { method: 'POST', body: data });
-    if (res.success) { status.textContent = 'Thanks! We will contact you soon.'; form.reset(); }
-    else { status.textContent = res.error || 'Failed to send. Try again later.'; }
+    
+    if (status) {
+      if (res.success) {
+        status.textContent = 'Thanks! We will contact you soon.';
+        status.className = 'status success';
+        form.reset();
+      } else {
+        status.textContent = res.error || 'Failed to send. Try again later.';
+        status.className = 'status error';
+      }
+    }
   });
 }
 
-loadCars();
-updateYear();
-setupAuth();
-setupContactForm();
+// Initialize everything
+function init() {
+  updateYear();
+  setActiveNavigation();
+  setupMobileNavigation();
+  setupAuth();
+  setupContactForm();
+  loadCars();
+}
+
+// Run on DOM content loaded
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

@@ -18,20 +18,20 @@ class DrivelineApp {
       // Initialize UI
       this.ui.showLoading();
       this.setupEventListeners();
-      
+
       // Initialize auth and load user
       await this.auth.init();
       this.currentUser = await this.auth.getCurrentUser();
-      
+
       // Update UI based on auth state
       this.updateAuthUI();
-      
+
       // Load cars
       await this.loadCars();
-      
+
       // Setup year in footer
       document.getElementById('year').textContent = new Date().getFullYear();
-      
+
       this.ui.hideLoading();
     } catch (error) {
       console.error('App initialization failed:', error);
@@ -43,7 +43,7 @@ class DrivelineApp {
     // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    
+
     if (mobileMenuBtn && mobileMenu) {
       mobileMenuBtn.addEventListener('click', () => {
         mobileMenu.classList.toggle('hidden');
@@ -90,12 +90,12 @@ class DrivelineApp {
   async loadCars() {
     try {
       this.allCars = await this.cars.fetchAll();
-      
+
       // Load favorites if user is logged in
       if (this.currentUser) {
         await this.cars.fetchFavorites();
       }
-      
+
       this.filterAndSortCars();
     } catch (error) {
       console.error('Failed to load cars:', error);
@@ -136,7 +136,7 @@ class DrivelineApp {
   renderCars(cars) {
     const carList = document.getElementById('car-list');
     const noCars = document.getElementById('no-cars');
-    
+
     if (!carList) return;
 
     if (cars.length === 0) {
@@ -147,15 +147,15 @@ class DrivelineApp {
 
     if (noCars) noCars.classList.add('hidden');
     carList.classList.remove('hidden');
-    
+
     carList.innerHTML = cars.map(car => this.renderCarCard(car)).join('');
   }
 
   renderCarCard(car) {
-    const imageUrl = car.image_refs?.[0] 
-      ? `/api/images/${encodeURIComponent(car.image_refs[0])}?w=400&h=300` 
+    const imageUrl = car.image_refs?.[0]
+      ? `/api/images/${encodeURIComponent(car.image_refs[0])}?w=400&h=300`
       : '/placeholder.jpg';
-    
+
     const price = this.formatPrice(car.price);
     const description = (car.description || '').substring(0, 100) + (car.description?.length > 100 ? '...' : '');
 
@@ -209,7 +209,7 @@ class DrivelineApp {
       const result = await this.cars.toggleFavorite(carId);
       // Update UI to reflect the change
       this.filterAndSortCars();
-      
+
       const message = result.added ? 'Added to favorites!' : 'Removed from favorites!';
       this.ui.showSuccess(message);
     } catch (error) {
@@ -221,30 +221,57 @@ class DrivelineApp {
   updateAuthUI() {
     const authArea = document.getElementById('auth-area');
     const adminFooterLink = document.getElementById('admin-footer-link');
-    
+
     if (!authArea) return;
 
     if (this.currentUser) {
+      // User is logged in - show profile dropdown
       authArea.innerHTML = `
-        <div class="flex items-center space-x-4">
-          <span class="text-gray-700">Hello, ${this.currentUser.name}</span>
-          ${this.currentUser.is_admin ? `<a href="/admin.html" class="bg-primary-600 text-white px-3 py-1 rounded text-sm hover:bg-primary-700">Admin</a>` : ''}
-          <button onclick="app.auth.logout()" class="text-gray-700 hover:text-primary-600">Logout</button>
+      <div class="user-profile">
+        <button class="profile-trigger" onclick="toggleProfileMenu(event)">
+          <img src="${this.currentUser.picture || '/default-avatar.png'}"
+               alt="${this.currentUser.name}"
+               class="profile-avatar">
+          <span class="profile-name">${this.currentUser.name}</span>
+          <i class="fas fa-chevron-down profile-chevron"></i>
+        </button>
+
+        <div class="profile-menu">
+          <a href="/profile.html" class="profile-menu-item">
+            <i class="fas fa-user"></i>
+            Profile
+          </a>
+          <a href="/favorites.html" class="profile-menu-item">
+            <i class="fas fa-heart"></i>
+            Favorites
+          </a>
+          ${this.currentUser.is_admin ? `
+            <a href="/admin.html" class="profile-menu-item">
+              <i class="fas fa-cog"></i>
+              Admin Panel
+            </a>
+          ` : ''}
+          <a href="#" class="profile-menu-item logout" onclick="handleLogout(event)">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+          </a>
         </div>
-      `;
-      
+      </div>
+    `;
+
       if (this.currentUser.is_admin && adminFooterLink) {
         adminFooterLink.classList.remove('hidden');
       }
     } else {
+      // User is not logged in - show login button
       authArea.innerHTML = `
-        <button onclick="app.auth.login()" class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors duration-200">
-          Login with Google
-        </button>
-      `;
+      <button onclick="app.auth.login()" class="auth-button">
+        <i class="fab fa-google"></i>
+        Login with Google
+      </button>
+    `;
     }
   }
-
   debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {

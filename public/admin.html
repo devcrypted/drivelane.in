@@ -4,100 +4,302 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — Drivelane</title>
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="/fontawesome.css" id="fa-css">
     <link rel="stylesheet" href="/icons.css">
-    <link rel="stylesheet" href="/premium-styles.css">
+    <!-- Unified Styles -->
+    <link rel="stylesheet" href="/unified-styles.css">
     
     <style>
-        /* Reset and base styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: var(--font-primary);
-            line-height: 1.6;
-            color: var(--gray-700);
-            background-color: var(--gray-50);
-        }
-        
-        /* Header */
-        .header {
-            background: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            border-bottom: 1px solid #e5e7eb;
-        }
-        
-        .header-content {
+        .admin-container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 1rem 2rem;
+            padding: var(--spacing-xl);
+        }
+
+        .admin-header {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+
+        .admin-actions {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
         }
-        
-        .header h1 {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #1f2937;
-        }
-        
-        .header-actions {
-            display: flex;
-            gap: 1rem;
-        }
-        
-        .btn {
-            padding: 0.5rem 1rem;
-            border-radius: 0.375rem;
-            font-weight: 500;
-            text-decoration: none;
-            border: 1px solid #d1d5db;
-            background: white;
-            color: #374151;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.875rem;
-        }
-        
-        .btn:hover {
-            background: #f3f4f6;
-        }
-        
-        .btn-primary {
-            background: #2563eb;
-            color: white;
-            border-color: #2563eb;
-        }
-        
-        .btn-primary:hover {
-            background: #1d4ed8;
-        }
-        
-        .btn-danger {
-            background: #dc2626;
-            color: white;
-            border-color: #dc2626;
-        }
-        
-        .btn-danger:hover {
-            background: #b91c1c;
-        }
-        
-        /* Main content */
-        .main-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
+
+        .admin-content {
             display: grid;
             grid-template-columns: 2fr 1fr;
-            gap: 2rem;
+            gap: var(--spacing-xl);
         }
+
+        .panel {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-200);
+            background: var(--gray-50);
+        }
+
+        .panel-content {
+            padding: var(--spacing-lg);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .admin-car-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+        }
+
+        .admin-car-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .admin-car-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .admin-car-info {
+            padding: var(--spacing-md);
+        }
+
+        .admin-car-actions {
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-small {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: 0.875rem;
+            border-radius: var(--radius-md);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <a href="/" class="logo">
+          <span class="logo-icon">🚗</span>
+          Drivelane
+        </a>
         
-        /* Panel */
+        <nav class="nav">
+          <ul class="nav-links">
+            <li><a href="/" class="nav-link" data-nav="home">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </a></li>
+            <li><a href="/favorites.html" class="nav-link" data-nav="favorites">
+              <i class="fas fa-heart"></i>
+              <span>Favorites</span>
+            </a></li>
+            <li><a href="/contact.html" class="nav-link" data-nav="contact">
+              <i class="fas fa-envelope"></i>
+              <span>Contact</span>
+            </a></li>
+            <li><a href="/admin.html" class="nav-link" data-nav="admin">
+              <i class="fas fa-cog"></i>
+              <span>Admin</span>
+            </a></li>
+          </ul>
+          
+          <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </nav>
+        
+        <div id="auth-area"></div>
+          <!-- Auth content will be dynamically loaded -->
+        
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+            <p>Manage your car inventory and monitor platform activity.</p>
+            
+            <div class="admin-actions">
+                <a href="/car-new.html" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add New Car
+                </a>
+                <button id="refresh-btn" class="btn-secondary">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+                <button id="seed-btn" class="btn-secondary">
+                    <i class="fas fa-database"></i> Seed Database
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="total-cars">-</div>
+                <div class="stat-label">Total Cars</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-users">-</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-favorites">-</div>
+                <div class="stat-label">Total Favorites</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="recent-activity">-</div>
+                <div class="stat-label">Recent Activity</div>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <!-- Cars Management -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-car"></i> Car Inventory</h2>
+                </div>
+                <div class="panel-content">
+                    <div id="admin-cars-list" class="cars-grid">
+                        <!-- Cars will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-tools"></i> Quick Actions</h3>
+                </div>
+                <div class="panel-content">
+                    <div style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                        <button class="btn-secondary" style="justify-content: flex-start;">
+                            <i class="fas fa-upload"></i> Import Cars (CSV)
+                        </button>
+                        <button class="btn-secondary" style="justify-content: flex-start;">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="btn-secondary" style="justify-content: flex-start;">
+                            <i class="fas fa-chart-bar"></i> Generate Reports
+                        </button>
+                        <button class="btn-secondary" style="justify-content: flex-start;">
+                            <i class="fas fa-users"></i> Manage Users
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="admin-status" style="margin-top: var(--spacing-lg);"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <span class="logo-icon">🚗</span>
+            Drivelane
+          </div>
+          <p class="footer-description">
+            Premium used cars with detailed inspections, verified history, and competitive pricing.
+          </p>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/favorites.html">Favorites</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-envelope"></i> hello@drivelane.in</li>
+            <li><i class="fas fa-phone"></i> +91 99999 88888</li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2024</span> Drivelane. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="/main.js"></script>
+    <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
         .panel {
             background: white;
             border-radius: 0.5rem;
